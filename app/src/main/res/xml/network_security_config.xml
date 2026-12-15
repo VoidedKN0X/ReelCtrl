@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Streams over plain http are allowed (internet radio and many home servers use it), as ReelCtrl for Linux
+     plays them. Only the phone's own certificate authorities are trusted for https; no user-added ones. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

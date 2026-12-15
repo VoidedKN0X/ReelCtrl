@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="stream"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_stream"
+        android:shortcutShortLabel="@string/shortcut_stream">
+        <intent
+            android:action="com.vknxworks.reelctrl.STREAM"
+            android:targetPackage="com.vknxworks.reelctrl"
+            android:targetClass="com.vknxworks.reelctrl.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="music"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_music"
+        android:shortcutShortLabel="@string/shortcut_music">
+        <intent
+            android:action="com.vknxworks.reelctrl.MUSIC"
+            android:targetPackage="com.vknxworks.reelctrl"
+            android:targetClass="com.vknxworks.reelctrl.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="history"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_history"
+        android:shortcutShortLabel="@string/shortcut_history">
+        <intent
+            android:action="com.vknxworks.reelctrl.HISTORY"
+            android:targetPackage="com.vknxworks.reelctrl"
+            android:targetClass="com.vknxworks.reelctrl.MainActivity" />
+    </shortcut>
+</shortcuts>
