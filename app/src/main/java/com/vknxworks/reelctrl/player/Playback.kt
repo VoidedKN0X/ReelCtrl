@@ -2,6 +2,7 @@ package com.vknxworks.reelctrl.player
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
@@ -387,6 +388,11 @@ class Playback(
         sleepJob?.cancel()
         _state.value = PlayState()
         refresh()
+        // Nothing left to play: let go of the media session service, so the notification goes and the app can
+        // be put away by Android like any other (the next thing played starts it again).
+        controller?.release()
+        controller = null
+        runCatching { context.stopService(Intent(context, PlaybackService::class.java)) }
     }
 
     // ---------- Controls ----------

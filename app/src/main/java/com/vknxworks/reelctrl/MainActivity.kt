@@ -42,6 +42,7 @@ class MainActivity : ComponentActivity() {
         const val ACTION_STREAM = "com.vknxworks.reelctrl.STREAM"
         const val ACTION_MUSIC = "com.vknxworks.reelctrl.MUSIC"
         const val ACTION_HISTORY = "com.vknxworks.reelctrl.HISTORY"
+        private const val KEY_HANDLED = "handled_intent"
     }
 
     override fun onResume() {
@@ -62,6 +63,7 @@ class MainActivity : ComponentActivity() {
      */
     private fun take(intent: Intent?) {
         intent ?: return
+        handled = (handled - intentKey(intent) + intentKey(intent)).takeLast(10)
         when (intent.action) {
             Intent.ACTION_VIEW -> {
                 val uri = intent.data ?: return
@@ -88,6 +90,20 @@ class MainActivity : ComponentActivity() {
             ACTION_MUSIC -> { intent.action = null; OpenRequests.pending.value = AudioRoute }
             ACTION_HISTORY -> { intent.action = null; OpenRequests.pending.value = HistoryRoute }
         }
+    }
+
+    /**
+     * What the last intent taken was, kept across process death: Android brings back a task whose process was
+     * killed with the intent that reopened it as the activity's own, so a file or stream opened then must be
+     * played, while an intent already taken, handed back again after a restart, must not be played twice.
+     */
+    private var handled: List<String> = emptyList()
+
+    private fun intentKey(i: Intent): String = listOf(i.action, i.dataString, i.type).joinToString("|")
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putStringArrayList(KEY_HANDLED, ArrayList(handled))
     }
 
     /** Picture-in-picture when you leave the player while a video plays. */
@@ -142,7 +158,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (savedInstanceState == null) take(intent)
+        handled = savedInstanceState?.getStringArrayList(KEY_HANDLED).orEmpty()
+        if (savedInstanceState == null || intent.action != null && intentKey(intent) !in handled) take(intent)
         enableEdgeToEdge()
         val c = container
         // Hidden from screenshots until the saved settings say otherwise, and no frame drawn before they're in.

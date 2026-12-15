@@ -4,6 +4,19 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.1 (2026-12-15)
+
+### Fixed
+- **Files and streams opened from another app now always play**, also when Android had closed ReelCtrl in the background (it used to come back without playing them).
+- **Stop** in the mini player now lets go of the media notification and the background service, so Android can put ReelCtrl away like any other app.
+- A quick double tap on Back (or Back while a screen is still closing) no longer leaves an empty screen.
+- **Sideways**, the screens keep clear of the navigation buttons and the camera cutout.
+- With large text or display size, the tab bar no longer squeezes a tab out of sight; the label of the current tab gives way instead.
+
+### Changed
+- The floating tab bar sits 16 dp lower, closer to the bottom edge, as in every Ctrl app.
+- TalkBack reads whether shuffle and repeat are on, and the mini player's play button always says what it does.
+
 ## v0.1.0 (2026-12-15)
 
 The first Android version of ReelCtrl, the Ctrl series' video and music player (until now only on Linux phones).

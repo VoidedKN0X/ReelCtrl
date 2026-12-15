@@ -58,6 +58,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -123,7 +127,7 @@ fun MiniPlayer() {
                 if (!sub.isNullOrBlank()) Text(sub, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             IconButton(onClick = { p.togglePlay() }) {
-                Icon(if (st.playWhenReady && !st.ended) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, stringResource(if (st.playWhenReady) R.string.pause else R.string.play))
+                Icon(if (st.playWhenReady && !st.ended) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, stringResource(if (st.playWhenReady && !st.ended) R.string.pause else R.string.play))
             }
             if (st.index < st.count - 1) IconButton(onClick = { p.next() }) { Icon(Icons.Outlined.SkipNext, stringResource(R.string.next)) }
             else IconButton(onClick = { p.stop() }) { Icon(Icons.Outlined.Stop, stringResource(R.string.stop)) }
@@ -183,14 +187,17 @@ fun NowPlayingScreen() {
             }
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { p.setShuffle(!st.shuffle) }) { Icon(Icons.Outlined.Shuffle, stringResource(R.string.shuffle), tint = if (st.shuffle) CtrlColors.AccentText else CtrlColors.Muted) }
+                IconButton(onClick = { p.setShuffle(!st.shuffle) }, modifier = Modifier.semantics { toggleableState = ToggleableState(st.shuffle) }) { Icon(Icons.Outlined.Shuffle, stringResource(R.string.shuffle), tint = if (st.shuffle) CtrlColors.AccentText else CtrlColors.Muted) }
                 IconButton(onClick = { p.previous() }, modifier = Modifier.size(56.dp)) { Icon(Icons.Outlined.SkipPrevious, stringResource(R.string.previous), Modifier.size(32.dp)) }
                 Box(
                     Modifier.size(76.dp).clip(CircleShape).background(PulseColors.Strong).clickable { p.togglePlay() },
                     contentAlignment = Alignment.Center,
                 ) { Icon(if (st.playWhenReady && !st.ended) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, stringResource(if (st.playWhenReady) R.string.pause else R.string.play), Modifier.size(36.dp), tint = PulseColors.OnStrong) }
                 IconButton(onClick = { p.next() }, enabled = st.index < st.count - 1 || st.repeat == Player.REPEAT_MODE_ALL, modifier = Modifier.size(56.dp)) { Icon(Icons.Outlined.SkipNext, stringResource(R.string.next), Modifier.size(32.dp)) }
-                IconButton(onClick = { p.cycleRepeat() }) {
+                val repeatState = stringResource(
+                    when (st.repeat) { Player.REPEAT_MODE_ONE -> R.string.repeat_one; Player.REPEAT_MODE_ALL -> R.string.repeat_all; else -> R.string.off },
+                )
+                IconButton(onClick = { p.cycleRepeat() }, modifier = Modifier.semantics { stateDescription = repeatState }) {
                     Icon(if (st.repeat == Player.REPEAT_MODE_ONE) Icons.Outlined.RepeatOne else Icons.Outlined.Repeat, stringResource(R.string.repeat), tint = if (st.repeat != Player.REPEAT_MODE_OFF) CtrlColors.AccentText else CtrlColors.Muted)
                 }
             }

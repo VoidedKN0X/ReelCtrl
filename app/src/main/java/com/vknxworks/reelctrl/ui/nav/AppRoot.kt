@@ -8,6 +8,13 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -147,7 +154,12 @@ private fun MainScaffold() {
             // One layout for phones, tablets and picture-in-picture, so the screens (and the player) stay
             // where they are when the phone turns and the side rail comes or goes.
             val wide = maxWidth >= 600.dp && !inPip
-            Row(Modifier.fillMaxSize()) {
+            // Sideways, the navigation buttons and the camera cutout sit at the left or right edge: the app's screens
+            // keep clear of them (the video player alone goes edge to edge).
+            val sides = if (dest.isPlayerScreen() || inPip) Modifier else Modifier.windowInsetsPadding(
+                WindowInsets.navigationBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Horizontal),
+            )
+            Row(Modifier.fillMaxSize().then(sides)) {
                 if (wide && !dest.isPlayerScreen()) {
                     // Tablets, unfolded foldables and landscape: a side rail.
                     NavigationRail(
@@ -190,7 +202,7 @@ private fun MainScaffold() {
 }
 
 /**
- * Phones: content runs edge to edge and scrolls under the floating bottom bar (20dp from the sides, 28dp
+ * Phones: content runs edge to edge and scrolls under the floating bottom bar (20dp from the sides, 12dp
  * above the navigation bar), with the mini player floating just above it while something plays.
  */
 @Composable
@@ -221,7 +233,7 @@ private fun PhoneLayout(
                     enter = fadeIn() + slideInVertically { it / 2 },
                     exit = fadeOut() + slideOutVertically { it / 2 },
                 ) {
-                    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 28.dp)) {
+                    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 12.dp)) {
                         CtrlBottomBar(items = topDestinations.map { it.item() }, selectedIndex = selectedIndex, onSelect = onSelect)
                     }
                 }
