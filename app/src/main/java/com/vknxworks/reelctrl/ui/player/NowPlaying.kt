@@ -167,7 +167,7 @@ fun NowPlayingScreen() {
             Spacer(Modifier.height(22.dp))
             Text(q.title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val sub = listOfNotNull(q.artist, q.album).joinToString(" · ").ifEmpty { if (q.video && st.audioOnly) stringResource(R.string.video_as_audio) else "" }
-            if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, textAlign = TextAlign.Center, maxLines = 2)
+            if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(14.dp))
             if (st.live) {
                 Text(stringResource(R.string.live).uppercase(), style = CtrlType.Label, color = CtrlColors.AccentText)

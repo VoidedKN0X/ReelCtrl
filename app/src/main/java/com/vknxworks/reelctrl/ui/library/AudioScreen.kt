@@ -239,7 +239,7 @@ private fun AlbumHeader(a: Album) {
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(a.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), maxLines = 3, overflow = TextOverflow.Ellipsis)
-            Text(a.artist, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, maxLines = 2)
+            Text(a.artist, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val meta = listOfNotNull(a.year?.toString(), pluralStringResource(R.plurals.n_songs, a.songs.size, a.songs.size)).joinToString(" · ")
             Text(meta, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted)
         }
