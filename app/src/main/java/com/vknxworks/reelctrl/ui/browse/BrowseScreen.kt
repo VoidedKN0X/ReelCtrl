@@ -283,11 +283,18 @@ fun StreamScreen() {
     var address by rememberSaveable { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     val bad = stringResource(R.string.not_an_address)
-    fun go(u: String = address.trim()) {
+    val unsafe = stringResource(R.string.stream_login_plain_http)
+    fun go(u: String = address.trim(), typed: Boolean = true) {
         val uri = runCatching { Uri.parse(u) }.getOrNull()
         val scheme = uri?.scheme?.lowercase()
         if (uri == null || uri.host.isNullOrEmpty() || scheme !in setOf("http", "https", "rtsp")) {
             error = bad
+            return
+        }
+        // A user name and password in the address would cross the internet readable over plain HTTP: a newly typed
+        // address like that is refused (streams you opened before keep working; your own network is fine).
+        if (typed && scheme == "http" && !uri.userInfo.isNullOrEmpty() && com.vknxworks.reelctrl.data.media.PrivateHosts.isPublicPlainHttp(u)) {
+            error = unsafe
             return
         }
         error = null
@@ -319,7 +326,8 @@ fun StreamScreen() {
                 item {
                     Group(stringResource(R.string.recent_streams)) {
                         streams.forEach { u ->
-                            GroupRow(titleFromUri(u), u, icon = Icons.Outlined.History, onClick = { go(u) }, trailing = {
+                            // A password in the address isn't shown in the list.
+                            GroupRow(titleFromUri(u), u.replace(Regex("(?<=://)([^/@:]*):[^/@]*@"), "$1:•••@"), icon = Icons.Outlined.History, onClick = { go(u, typed = false) }, trailing = {
                                 IconButton(onClick = { c.streams.remove(u) }) { Icon(Icons.Outlined.Close, stringResource(R.string.remove), tint = CtrlColors.Muted) }
                             })
                         }

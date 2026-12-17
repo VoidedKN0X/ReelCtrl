@@ -25,8 +25,8 @@ android {
         minSdk = 35
         targetSdk = 36
         // Bump both to publish a new release (see CHANGELOG.md).
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
         // 64-bit ARM phones only (arm64-v8a), like every Ctrl app. For a local emulator test only,
         // `-Pctrl.emulatorAbi=x86_64` adds that ABI; CI and releases never set it.
         ndk { abiFilters += listOf("arm64-v8a") + listOfNotNull(providers.gradleProperty("ctrl.emulatorAbi").orNull) }
@@ -116,6 +116,10 @@ configurations.configureEach {
 }
 
 dependencies {
+    constraints {
+        // Media3 asks for an older Guava with a known flaw (GHSA-xxph-c9ww-hj94): the first release without it.
+        implementation("com.google.guava:guava:33.7.2-android")
+    }
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)

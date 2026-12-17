@@ -175,9 +175,11 @@ fun PlayerScreen() {
             p.setBoost(1f)
         }
     }
-    LaunchedEffect(st.playing, s.keepScreenOn) {
+    // Also while a stream stalls and loads on: the screen mustn't turn off in the middle of a film.
+    val showing = st.playing || (st.playWhenReady && st.buffering)
+    LaunchedEffect(showing, s.keepScreenOn) {
         val w = activity?.window ?: return@LaunchedEffect
-        if (st.playing && s.keepScreenOn) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (showing && s.keepScreenOn) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
     val landscape = st.videoWidth > 0 && st.videoWidth * st.pixelRatio >= st.videoHeight
     LaunchedEffect(landscape, st.videoWidth, st.audioOnly) {

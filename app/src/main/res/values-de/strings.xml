@@ -423,4 +423,7 @@
         <item quantity="one">%1$d Sekunden</item>
         <item quantity="other">%1$d Sekunden</item>
     </plurals>
+    <string name="stream_login_plain_http">Diese Adresse sendet Benutzername und Passwort über einfaches HTTP durchs Internet, wo sie mitgelesen werden können. Nutze stattdessen https://.</string>
+    <string name="stream_bad_answer">Der Server liefert diese Adresse nicht (Antwort %1$d). Prüfe sie oder versuche es später noch einmal.</string>
+    <string name="stream_unreachable">Der Server ist nicht erreichbar. Prüfe die Adresse und deine Verbindung.</string>
 </resources>

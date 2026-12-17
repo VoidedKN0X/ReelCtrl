@@ -452,4 +452,7 @@
         <item quantity="one">%1$d seconds</item>
         <item quantity="other">%1$d seconds</item>
     </plurals>
+    <string name="stream_login_plain_http">This address sends a user name and password over plain HTTP across the internet, where they can be read. Use https:// instead.</string>
+    <string name="stream_bad_answer">The server doesn\'t give this address (answer %1$d). Check it, or try again later.</string>
+    <string name="stream_unreachable">Can\'t reach the server. Check the address and your connection.</string>
 </resources>

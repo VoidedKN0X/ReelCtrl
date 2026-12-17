@@ -745,6 +745,9 @@ class Playback(
             val msg = when (error.errorCode) {
                 PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED, PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED,
                 PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND -> context.getString(R.string.cant_play, q?.title ?: "")
+                // Network trouble in plain words.
+                PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> context.getString(R.string.stream_bad_answer, generateSequence<Throwable>(error) { it.cause }.filterIsInstance<androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException>().firstOrNull()?.responseCode ?: 0)
+                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> context.getString(R.string.stream_unreachable)
                 else -> context.getString(R.string.playback_error, error.errorCodeName.removePrefix("ERROR_CODE_").lowercase().replace('_', ' '))
             }
             _state.value = _state.value.copy(error = msg)

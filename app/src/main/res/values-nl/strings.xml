@@ -419,4 +419,7 @@
         <item quantity="one">%1$d seconden</item>
         <item quantity="other">%1$d seconden</item>
     </plurals>
+    <string name="stream_login_plain_http">Dit adres stuurt een gebruikersnaam en wachtwoord via gewoon HTTP over internet, waar ze meegelezen kunnen worden. Gebruik https://.</string>
+    <string name="stream_bad_answer">De server geeft dit adres niet (antwoord %1$d). Controleer het, of probeer het later opnieuw.</string>
+    <string name="stream_unreachable">Kan de server niet bereiken. Controleer het adres en je verbinding.</string>
 </resources>

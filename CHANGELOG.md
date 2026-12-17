@@ -4,6 +4,21 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.2 (2026-12-18)
+
+### Security
+- A newly typed stream address that carries a user name and password over plain `http://` to the internet is refused with an explanation: they could be read on the way. Streams you opened before keep working, and so do addresses on your own network. Plain http radio and video without a login is unchanged.
+- The list of recent streams no longer shows a password that is part of an address.
+- The keyboard is asked not to learn from what you type in ReelCtrl. Words it already knows are still suggested.
+- A library used for playback (Guava) is updated to a release without a known flaw; ReelCtrl was not affected by it.
+- Releases are signed with APK Signature Scheme v3 as well as v2, with the same key: updates install as before.
+
+### Fixed
+- The screen also stays on while a stream stalls and loads on, not only while it plays.
+- A stream that can't be opened says why in plain words (the server's answer, or that it can't be reached) instead of a technical code.
+- The current tab always shows its name when there is room for it.
+- A switch's explanation is never cut short; tiles next to each other are the same height; sideways, the tab names keep clear of the screen's edge; single-line texts end in an ellipsis or shrink instead of being cut off.
+
 ## v0.1.1 (2026-12-15)
 
 ### Fixed
