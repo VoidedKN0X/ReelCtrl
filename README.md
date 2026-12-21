@@ -68,15 +68,6 @@ If the Obtainium button doesn't open the app, add `https://github.com/VoidedKN0X
 
 **Make it your video and music player:** open a video or song from your file manager or a download, choose ReelCtrl and tap **Always**. To change it later, open your phone's Settings > Apps > Default apps (or the other player's **Open by default** page) and clear its defaults.
 
-## Getting started
-
-- **Videos** and **Audio** ask once whether ReelCtrl may see the videos (or music) on the phone. You can refuse and add folders instead in Settings > Library.
-- Tap a video to play it; the ⋮ button (or a long press) opens its menu. Tap a song to play it with the rest of the list; the mini player above the tabs opens **Now playing**.
-- In the player, tap to show the controls, swipe and double-tap as above. The subtitles button has the audio and subtitle tracks, subtitle files, size, colour and both delays; ⋮ has speed, the sleep timer, A-B repeat, jump to time, chapters, repeat, shuffle, the equalizer, screenshot, play as audio, aspect ratio, add to playlist and information.
-- **Browse** has the phone's folders, the folders you added, **Open a file** and **Open a network stream**.
-
-Settings, History and About are behind your profile picture at the top right of every tab.
-
 ## Is it safe to install?
 
 - **Open source.** All of ReelCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -112,6 +103,15 @@ No camera, microphone, photos, location or contacts permission. Screenshots go i
 
 See [Privacy](#privacy) for what happens to your data.
 
+## Getting started
+
+- **Videos** and **Audio** ask once whether ReelCtrl may see the videos (or music) on the phone. You can refuse and add folders instead in Settings > Library.
+- Tap a video to play it; the ⋮ button (or a long press) opens its menu. Tap a song to play it with the rest of the list; the mini player above the tabs opens **Now playing**.
+- In the player, tap to show the controls, swipe and double-tap as above. The subtitles button has the audio and subtitle tracks, subtitle files, size, colour and both delays; ⋮ has speed, the sleep timer, A-B repeat, jump to time, chapters, repeat, shuffle, the equalizer, screenshot, play as audio, aspect ratio, add to playlist and information.
+- **Browse** has the phone's folders, the folders you added, **Open a file** and **Open a network stream**.
+
+Settings, History and About are behind your profile picture at the top right of every tab.
+
 ## App lock
 
 Turn it on under **Settings > Privacy and security > App lock** (tap your profile picture at the top right, then **Settings**). It's off until you turn it on.
@@ -135,6 +135,10 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - Only the system's own media controls (notification, lock screen, Bluetooth and car controls built into the phone) can control playback, and only ReelCtrl itself can add to the queue.
 - ReelCtrl is left out of Android's cloud backup and its phone-to-phone transfer.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/ReelCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## What ReelCtrl can't do on Android
 
