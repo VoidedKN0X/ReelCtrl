@@ -40,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -116,9 +117,9 @@ fun VideosScreen() {
             ) {
                 if (cont.isNotEmpty() && query.isBlank()) {
                     item(span = { GridItemSpan(maxLineSpan) }) {
-                        Column {
+                        Column(if (s.videoGrid && !s.videoFolders) Modifier.bleed(14.dp) else Modifier) {
                             SectionLabel(stringResource(R.string.continue_watching), Modifier.padding(start = 22.dp, top = 6.dp, bottom = 8.dp))
-                            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 items(cont, key = { "c" + it.uri }) { m ->
                                     VideoCard(m, records[m.uri], onClick = { Open.play(context, Open.items(context, listOf(m))) }, onMore = { menuFor = m }, modifier = Modifier.width(200.dp))
                                 }
@@ -151,6 +152,14 @@ fun VideosScreen() {
     }
     menuFor?.let { m -> MediaMenu(m, shown.ifEmpty { listOf(m) }, shown.indexOf(m).coerceAtLeast(0), onDismiss = { menuFor = null }) }
     if (sortSheet) VideoSortSheet(s) { sortSheet = false }
+}
+
+/** Lets a row in a grid reach the screen's edges again: [side] is the grid's own side padding. */
+private fun Modifier.bleed(side: androidx.compose.ui.unit.Dp): Modifier = layout { measurable, constraints ->
+    val px = side.roundToPx()
+    val wide = constraints.maxWidth + 2 * px
+    val p = measurable.measure(constraints.copy(minWidth = wide, maxWidth = wide))
+    layout(constraints.maxWidth, p.height) { p.place(-px, 0) }
 }
 
 /** View and sort: grid or list, group by folder, the order. */

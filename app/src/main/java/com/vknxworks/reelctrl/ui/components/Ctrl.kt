@@ -392,9 +392,9 @@ fun CtrlTextField(
 
 /** Progress bar: 6dp tall, 3dp corners. Light fill, or the accent for the main figure. */
 @Composable
-fun CtrlProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = CtrlColors.ProgressFill) {
+fun CtrlProgressBar(progress: Float, modifier: Modifier = Modifier, color: Color = CtrlColors.ProgressFill, track: Color = CtrlColors.ProgressTrack) {
     val shape = RoundedCornerShape(3.dp)
-    Box(modifier.fillMaxWidth().height(6.dp).clip(shape).background(CtrlColors.ProgressTrack)) {
+    Box(modifier.fillMaxWidth().height(6.dp).clip(shape).background(track)) {
         Box(Modifier.fillMaxHeight().fillMaxWidth(progress.coerceIn(0f, 1f)).clip(shape).background(color))
     }
 }

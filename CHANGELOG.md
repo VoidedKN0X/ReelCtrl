@@ -4,6 +4,12 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.3 (2026-12-23)
+
+### Fixed
+- The line under a video you started now clearly shows how far you got: a white part on a dark line. Before, a video you had barely started looked watched to the end.
+- The pictures under Continue watching line up with the videos below them.
+
 ## v0.1.2 (2026-12-18)
 
 ### Security

@@ -147,7 +147,8 @@ fun BoxScope.Progress(r: Record?) {
             tint = Color.White,
         )
     } else if (r.fraction() > 0.01f) {
-        CtrlProgressBar(r.fraction(), Modifier.align(Alignment.BottomCenter).padding(horizontal = 6.dp, vertical = 3.dp), color = CtrlColors.Accent)
+        // On a picture of any brightness: a dark line, with the watched part light on it.
+        CtrlProgressBar(r.fraction(), Modifier.align(Alignment.BottomCenter).padding(horizontal = 6.dp, vertical = 3.dp), color = Color.White, track = Color.Black.copy(alpha = 0.6f))
     }
 }
 
