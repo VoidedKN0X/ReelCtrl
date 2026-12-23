@@ -73,8 +73,11 @@ import com.vknxworks.reelctrl.ui.components.SectionLabel
 import com.vknxworks.reelctrl.ui.components.TabTitle
 import com.vknxworks.reelctrl.ui.lock.AppLock
 import com.vknxworks.reelctrl.ui.nav.AlbumRoute
+import com.vknxworks.reelctrl.ui.nav.AudioRoute
 import com.vknxworks.reelctrl.ui.nav.GroupRoute
 import com.vknxworks.reelctrl.ui.nav.LocalNavigator
+import com.vknxworks.reelctrl.ui.nav.rememberTabGridState
+import com.vknxworks.reelctrl.ui.nav.rememberTabListState
 import com.vknxworks.reelctrl.ui.theme.CtrlColors
 import com.vknxworks.reelctrl.ui.theme.PulseColors
 import kotlinx.coroutines.launch
@@ -153,7 +156,7 @@ fun AudioScreen() {
             !loaded -> MessageView(Icons.Outlined.LibraryMusic, stringResource(R.string.looking_music))
             songs.isEmpty() -> MessageView(Icons.Outlined.LibraryMusic, stringResource(R.string.no_music), stringResource(R.string.no_music_body))
             shown.isEmpty() -> MessageView(Icons.Outlined.Search, stringResource(R.string.nothing_found))
-            query.isNotBlank() || s.audioView == "songs" -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp + bottom)) {
+            query.isNotBlank() || s.audioView == "songs" -> LazyColumn(state = rememberTabListState(AudioRoute), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp + bottom)) {
                 item {
                     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         SectionLabel(pluralStringResource(R.plurals.n_songs, shown.size, shown.size), Modifier.weight(1f))
@@ -166,7 +169,7 @@ fun AudioScreen() {
             }
             s.audioView == "albums" -> {
                 val albums = remember(songs, u) { LibraryLogic.albums(songs, u) }
-                LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp + bottom)) {
+                LazyVerticalGrid(state = rememberTabGridState(AudioRoute), columns = GridCells.Adaptive(150.dp), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp + bottom)) {
                     items(albums, key = { it.key }) { a ->
                         ArtTile(a.songs.first().uri, a.songs.first().cover, a.name, a.artist, onClick = { nav.navigate(AlbumRoute(a.key)) })
                     }
@@ -175,7 +178,7 @@ fun AudioScreen() {
             else -> {
                 val genre = s.audioView == "genres"
                 val groups = remember(songs, genre, u) { if (genre) LibraryLogic.genres(songs, u) else LibraryLogic.artists(songs, u) }
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp + bottom)) {
+                LazyColumn(state = rememberTabListState(AudioRoute), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp + bottom)) {
                     item { SectionLabel(pluralStringResource(if (genre) R.plurals.n_genres else R.plurals.n_artists, groups.size, groups.size), Modifier.padding(start = 20.dp, top = 4.dp, bottom = 6.dp)) }
                     items(groups, key = { it.name }) { g ->
                         MediaRowFrame(

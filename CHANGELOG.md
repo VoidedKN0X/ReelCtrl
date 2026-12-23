@@ -4,6 +4,16 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.5 (2026-12-23)
+
+Checked before this release was published, with test builds on a Samsung Galaxy S9 without a screen lock and a made-up video: updating from 0.1.4 with the app lock on keeps a playlist; after "Delete everything and reset" on the second question, with the app closed half a second later, nothing is left and ReelCtrl starts fresh. Only checked in the code: going to the top (the test phone had too few videos to scroll) and Cancel on the second question. Not tried: confirming a reset with the phone's own screen lock.
+
+### Changed
+- **"Forgot PIN?" asks twice before it erases.** One tap on Continue was enough until now; a second question says that it can't be undone.
+
+### Fixed
+- **Tap the tab you're on to go back to the top** of its page, in the bar at the bottom and in the side rail in landscape. Until now that did nothing.
+
 ## v0.1.4 (2026-12-23)
 
 Checked before this release was published: on a Samsung Galaxy S9 without a screen lock, with a made-up file in the app's storage: a reset with the app closed right after confirming, a reset that was cut off earlier, and updating from 0.1.3 with the app lock on. Not tried: confirming with a phone's screen lock, and a reset with a history or playlists.

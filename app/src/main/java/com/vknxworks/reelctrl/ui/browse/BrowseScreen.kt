@@ -80,11 +80,13 @@ import com.vknxworks.reelctrl.ui.library.SongRow
 import com.vknxworks.reelctrl.ui.library.Thumb
 import com.vknxworks.reelctrl.ui.library.VideoRow
 import com.vknxworks.reelctrl.ui.lock.AppLock
+import com.vknxworks.reelctrl.ui.nav.BrowseRoute
 import com.vknxworks.reelctrl.ui.nav.FolderRoute
 import com.vknxworks.reelctrl.ui.nav.LocalNavigator
 import com.vknxworks.reelctrl.ui.nav.MediaFoldersRoute
 import com.vknxworks.reelctrl.ui.nav.StreamRoute
 import com.vknxworks.reelctrl.ui.nav.TreeRoute
+import com.vknxworks.reelctrl.ui.nav.rememberTabScrollState
 import com.vknxworks.reelctrl.ui.theme.CtrlColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -132,7 +134,7 @@ fun BrowseScreen() {
     val open = rememberOpenFiles()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TabTitle(stringResource(R.string.tab_browse))
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).bottomClearance()) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberTabScrollState(BrowseRoute)).bottomClearance()) {
             Group(stringResource(R.string.this_phone)) {
                 GroupRow(stringResource(R.string.media_folders), stringResource(R.string.media_folders_sub), icon = Icons.Outlined.PhoneAndroid, showChevron = true, onClick = { nav.navigate(MediaFoldersRoute) })
                 s.folders.forEach { f ->

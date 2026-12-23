@@ -67,6 +67,8 @@ import com.vknxworks.reelctrl.ui.library.Thumb
 import com.vknxworks.reelctrl.ui.lock.AppLock
 import com.vknxworks.reelctrl.ui.nav.LocalNavigator
 import com.vknxworks.reelctrl.ui.nav.PlaylistRoute
+import com.vknxworks.reelctrl.ui.nav.PlaylistsRoute
+import com.vknxworks.reelctrl.ui.nav.rememberTabListState
 import com.vknxworks.reelctrl.ui.theme.CtrlColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -111,7 +113,7 @@ fun PlaylistsScreen() {
         if (lists.isEmpty()) {
             MessageView(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.no_playlists), stringResource(R.string.no_playlists_body), actionLabel = stringResource(R.string.new_playlist), onAction = { naming = true })
         } else {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp + bottom)) {
+            LazyColumn(state = rememberTabListState(PlaylistsRoute), modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp + bottom)) {
                 items(lists, key = { it.id }) { p ->
                     val first = p.items.firstOrNull()
                     MediaRowFrame(

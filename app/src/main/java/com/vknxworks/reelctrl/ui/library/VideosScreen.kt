@@ -66,6 +66,8 @@ import com.vknxworks.reelctrl.ui.components.TabTitle
 import com.vknxworks.reelctrl.ui.lock.AppLock
 import com.vknxworks.reelctrl.ui.nav.FolderRoute
 import com.vknxworks.reelctrl.ui.nav.LocalNavigator
+import com.vknxworks.reelctrl.ui.nav.VideosRoute
+import com.vknxworks.reelctrl.ui.nav.rememberTabGridState
 import com.vknxworks.reelctrl.ui.theme.CtrlColors
 import kotlinx.coroutines.launch
 
@@ -111,6 +113,7 @@ fun VideosScreen() {
             videos.isEmpty() -> MessageView(Icons.Outlined.VideoLibrary, stringResource(R.string.no_videos), stringResource(R.string.no_videos_body))
             shown.isEmpty() -> MessageView(Icons.Outlined.Search, stringResource(R.string.nothing_found))
             else -> LazyVerticalGrid(
+                state = rememberTabGridState(VideosRoute),
                 columns = if (s.videoGrid && !s.videoFolders) GridCells.Adaptive(168.dp) else GridCells.Fixed(1),
                 contentPadding = PaddingValues(start = if (s.videoGrid && !s.videoFolders) 14.dp else 0.dp, end = if (s.videoGrid && !s.videoFolders) 14.dp else 0.dp, bottom = 24.dp + bottom),
                 modifier = Modifier.fillMaxSize(),

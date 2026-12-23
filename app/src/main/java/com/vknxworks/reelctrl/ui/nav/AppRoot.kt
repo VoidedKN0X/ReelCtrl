@@ -142,6 +142,11 @@ private fun MainScaffold() {
     val inPip = PipState.inPip
 
     fun selectTab(i: Int) {
+        // The tab you're already on: back to the top of its page.
+        if (i == selectedIndex) {
+            TabReselect.fire(topDestinations[i].route)
+            return
+        }
         navController.navigate(topDestinations[i].route) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
