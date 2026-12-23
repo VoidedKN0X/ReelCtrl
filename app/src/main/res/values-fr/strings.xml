@@ -88,6 +88,9 @@
     <string name="app_lock_subtitle">Demander un code (et éventuellement votre empreinte) à l\'ouverture de ReelCtrl. La musique continue pendant le verrouillage.</string>
     <string name="lock_prompt_subtitle">Votre historique, vos positions et vos listes de lecture</string>
     <string name="lock_forgot_body">Le code ne peut pas être récupéré. ReelCtrl oubliera votre historique, vos positions et vos playlists (ce que protège le verrouillage), réinitialisera ses paramètres et désactivera le verrouillage. Vos vidéos et votre musique ne sont pas touchées. ReelCtrl se ferme ensuite ; rouvrez-la pour recommencer.</string>
+    <string name="lock_erase_continue">Continuer</string>
+    <string name="lock_erase_sure_title">Effacer définitivement ?</string>
+    <string name="lock_erase_sure_body">C\'est irréversible. Votre historique, vos positions, vos playlists et les paramètres de ReelCtrl disparaissent définitivement. Vos vidéos et votre musique restent.</string>
     <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de ReelCtrl dans les paramètres Android.</string>
     <string name="lock_enable_intro">Au moins %1$d chiffres, différent du code de votre téléphone. Si vous l\'oubliez, vous pouvez réinitialiser le verrouillage et les paramètres propres à ReelCtrl.</string>
     <string name="backup_footer">Seuls les paramètres de ReelCtrl vont dans le fichier : pas de code, pas d\'historique, pas de positions ni de playlists.</string>
