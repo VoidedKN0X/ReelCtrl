@@ -3,10 +3,10 @@ package com.vknxworks.reelctrl
 import android.content.Context
 import com.vknxworks.reelctrl.data.crypto.DataKeyStore
 import com.vknxworks.reelctrl.data.crypto.KeystoreWrapper
+import com.vknxworks.reelctrl.data.lock.LockReset
 import com.vknxworks.reelctrl.data.lock.LockVault
 import com.vknxworks.reelctrl.data.media.Art
 import com.vknxworks.reelctrl.data.media.LibraryRepository
-import com.vknxworks.reelctrl.data.settings.Settings
 import com.vknxworks.reelctrl.data.settings.SettingsRepository
 import com.vknxworks.reelctrl.data.store.PlaylistRepository
 import com.vknxworks.reelctrl.data.store.ProgressRepository
@@ -18,6 +18,7 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Manual dependency container; one per process. */
@@ -68,18 +69,23 @@ class AppContainer(val context: Context) {
 
     /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so what the lock
-     * protects (history, positions, playlists, recent streams) and every setting are deleted and the lock
-     * turned off. The videos and music themselves are never touched.
+     * protects (history, positions, playlists, recent streams) and every setting are erased with the lock.
+     * The videos and music themselves are never touched.
+     * It is written down before anything goes and finished at the next start when it is cut off ([LockReset]).
      */
-    suspend fun forgetEverything() {
+    fun resetLock() {
+        appScope.launch { runReset(LockReset.ERASE) }
+    }
+
+    /** At the start, before anything is shown: finishes a reset that was cut off. */
+    fun finishReset() {
+        vault.unfinishedReset?.let { appScope.launch { runReset(it) } }
+    }
+
+    private suspend fun runReset(what: String) {
         withContext(Dispatchers.Main) { playback.stop() }
-        progress.reset()
-        playlists.reset()
-        streams.reset()
-        diagnostics.clear()
-        settings.update { Settings() }
-        vault.disable()
-        AppLock.markUnlocked()
+        val ok = LockReset.run(vault, what, eraseAll = { LockReset.eraseApp(context) }) { error("ReelCtrl erases everything") }
+        if (!ok) LockReset.tellFailed(context)
     }
 
     fun onLocked() {

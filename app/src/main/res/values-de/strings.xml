@@ -87,7 +87,8 @@
     <string name="settings_subtitle">Mediathek, Wiedergabe, Gesten, Untertitel, Datenschutz und Sicherung</string>
     <string name="app_lock_subtitle">Beim Öffnen von ReelCtrl nach einer App-PIN (und optional deinem Fingerabdruck) fragen. Musik spielt weiter, solange die App gesperrt ist.</string>
     <string name="lock_prompt_subtitle">Dein Verlauf, deine Positionen und Playlists</string>
-    <string name="lock_forgot_body">Die PIN lässt sich nicht wiederherstellen. ReelCtrl vergisst deinen Verlauf, die Positionen und Playlists (was die Sperre schützt), setzt seine Einstellungen zurück und schaltet die App-Sperre aus. Deine Videos und Musik bleiben unberührt.</string>
+    <string name="lock_forgot_body">Die PIN lässt sich nicht wiederherstellen. ReelCtrl vergisst deinen Verlauf, die Positionen und Playlists (was die Sperre schützt), setzt seine Einstellungen zurück und schaltet die App-Sperre aus. Deine Videos und Musik bleiben unberührt. ReelCtrl schließt sich danach; öffne es erneut, um neu zu beginnen.</string>
+    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von ReelCtrl in den Android-Einstellungen.</string>
     <string name="lock_enable_intro">Mindestens %1$d Ziffern, anders als die PIN deines Smartphones. Wenn du sie vergisst, kannst du die App-Sperre und die eigenen Einstellungen von ReelCtrl zurücksetzen.</string>
     <string name="backup_footer">Nur die Einstellungen von ReelCtrl kommen in die Datei: keine PIN, kein Verlauf, keine Positionen und keine Playlists.</string>
     <string name="backup_save">Einstellungen in einer Datei speichern</string>

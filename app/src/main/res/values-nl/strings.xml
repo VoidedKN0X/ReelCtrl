@@ -83,7 +83,8 @@
     <string name="settings_subtitle">Bibliotheek, afspelen, gebaren, ondertitels, privacy en back-up</string>
     <string name="app_lock_subtitle">Vraag om een app-pincode (en eventueel je vingerafdruk) bij het openen van ReelCtrl. Muziek speelt door terwijl de app vergrendeld is.</string>
     <string name="lock_prompt_subtitle">Je geschiedenis, posities en afspeellijsten</string>
-    <string name="lock_forgot_body">De pincode kan niet teruggehaald worden. ReelCtrl vergeet je geschiedenis, posities en afspeellijsten (wat de vergrendeling beschermt), zet zijn instellingen terug en zet de app-vergrendeling uit. Aan je video\'s en muziek wordt niets gedaan.</string>
+    <string name="lock_forgot_body">De pincode kan niet teruggehaald worden. ReelCtrl vergeet je geschiedenis, posities en afspeellijsten (wat de vergrendeling beschermt), zet zijn instellingen terug en zet de app-vergrendeling uit. Aan je video\'s en muziek wordt niets gedaan. ReelCtrl sluit als dat klaar is; open het opnieuw om te beginnen.</string>
+    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van ReelCtrl in de instellingen van Android.</string>
     <string name="lock_enable_intro">Minstens %1$d cijfers, anders dan de pincode van je telefoon. Als je ze vergeet, kun je de app-vergrendeling en de eigen instellingen van ReelCtrl resetten.</string>
     <string name="backup_footer">Alleen de instellingen van ReelCtrl gaan in het bestand: geen pincode, geen geschiedenis, geen posities en geen afspeellijsten.</string>
     <string name="backup_save">Instellingen in een bestand bewaren</string>
