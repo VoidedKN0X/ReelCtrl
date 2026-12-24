@@ -11,8 +11,8 @@ import kotlinx.serialization.builtins.serializer
 import java.io.File
 
 /** Positions and history (progress.json), encrypted at rest. */
-class ProgressRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope) {
-    private val store = SealedStore(dir, "progress.json", ListSerializer(Record.serializer()), emptyList(), keys, scope)
+class ProgressRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope, onNotSaved: () -> Unit = {}, retries: List<Long>? = null) {
+    private val store = SealedStore(dir, "progress.json", ListSerializer(Record.serializer()), emptyList(), keys, scope, ProgressLogic::join, onNotSaved, retries)
 
     /** Every record by address. */
     val all: StateFlow<Map<String, Record>> = store.value.map { l -> l.associateBy { it.uri } }
@@ -29,13 +29,22 @@ class ProgressRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope) {
     fun finished(uri: String) = change { ProgressLogic.finished(it, uri) }
     fun mark(uri: String, title: String, video: Boolean, played: Boolean) = change { ProgressLogic.mark(it, uri, title, video, played) }
     fun forget(uri: String) = change { it - uri }
-    fun clearHistory() = change { ProgressLogic.clearHistory(it) }
+
+    /** Also what can't be opened now: it could otherwise come back later. */
+    fun clearHistory() =
+        if (store.aside.value) store.clear { l -> ProgressLogic.clearHistory(l.associateBy { it.uri }).values.toList() }
+        else change { ProgressLogic.clearHistory(it) }
     fun reset() = store.clear()
+
+    /** The file can't be opened now; [aside]: or an earlier one couldn't, and is kept. */
+    val shut: StateFlow<Boolean> = store.shut
+    val aside: StateFlow<Boolean> = store.aside
+    fun retry() = store.retry()
 }
 
 /** Your playlists (playlists.json), encrypted at rest. */
-class PlaylistRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope) {
-    private val store = SealedStore(dir, "playlists.json", ListSerializer(Playlist.serializer()), emptyList(), keys, scope)
+class PlaylistRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope, onNotSaved: () -> Unit = {}, retries: List<Long>? = null) {
+    private val store = SealedStore(dir, "playlists.json", ListSerializer(Playlist.serializer()), emptyList(), keys, scope, PlaylistLogic::join, onNotSaved, retries)
     val all: StateFlow<List<Playlist>> = store.value
 
     fun get(id: Long) = store.now().firstOrNull { it.id == id }
@@ -52,14 +61,24 @@ class PlaylistRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope) {
     fun removeAt(id: Long, index: Int) = store.update { l -> PlaylistLogic.change(l, id) { PlaylistLogic.removeAt(it, index) } }
     fun move(id: Long, from: Int, to: Int) = store.update { l -> PlaylistLogic.change(l, id) { PlaylistLogic.move(it, from, to) } }
     fun reset() = store.clear()
+
+    /** The file can't be opened now; [aside]: or an earlier one couldn't, and is kept. */
+    val shut: StateFlow<Boolean> = store.shut
+    val aside: StateFlow<Boolean> = store.aside
+    fun retry() = store.retry()
 }
 
 /** Network streams you opened, newest first (at most 20), encrypted at rest. */
-class StreamsRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope) {
-    private val store = SealedStore(dir, "streams.json", ListSerializer(String.serializer()), emptyList(), keys, scope)
+class StreamsRepository(dir: File, keys: DataKeyStore, scope: CoroutineScope, onNotSaved: () -> Unit = {}, retries: List<Long>? = null) {
+    private val store = SealedStore(dir, "streams.json", ListSerializer(String.serializer()), emptyList(), keys, scope, { now, older -> (now + older).distinct().take(20) }, onNotSaved, retries)
     val all: StateFlow<List<String>> = store.value
 
     fun add(uri: String) = store.update { l -> (listOf(uri) + l.filter { it != uri }).take(20) }
     fun remove(uri: String) = store.update { l -> l - uri }
     fun reset() = store.clear()
+
+    /** The file can't be opened now; [aside]: or an earlier one couldn't, and is kept. */
+    val shut: StateFlow<Boolean> = store.shut
+    val aside: StateFlow<Boolean> = store.aside
+    fun retry() = store.retry()
 }

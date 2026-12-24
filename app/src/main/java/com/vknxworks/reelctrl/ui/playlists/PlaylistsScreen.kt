@@ -44,6 +44,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vknxworks.reelctrl.ui.common.KeptAside
 import com.vknxworks.reelctrl.R
 import com.vknxworks.reelctrl.container
 import com.vknxworks.reelctrl.data.media.Kind
@@ -110,6 +111,7 @@ fun PlaylistsScreen() {
             })
             CtrlSquareButton(Icons.AutoMirrored.Outlined.PlaylistAdd, stringResource(R.string.new_playlist), onClick = { naming = true })
         })
+        KeptAside(c.playlists.shut, c.playlists.aside, c.playlists::retry)
         if (lists.isEmpty()) {
             MessageView(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.no_playlists), stringResource(R.string.no_playlists_body), actionLabel = stringResource(R.string.new_playlist), onAction = { naming = true })
         } else {

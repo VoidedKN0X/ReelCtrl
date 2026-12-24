@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vknxworks.reelctrl.ui.common.KeptAside
 import com.vknxworks.reelctrl.R
 import com.vknxworks.reelctrl.ui.components.screenBottom
 import com.vknxworks.reelctrl.container
@@ -58,13 +59,15 @@ fun HistoryScreen() {
     val records by c.progress.all.collectAsStateWithLifecycle()
     val s by c.settings.settings.collectAsStateWithLifecycle()
     val history = remember(records) { ProgressLogic.history(records) }
+    val aside by c.progress.aside.collectAsStateWithLifecycle()
     var menuFor by remember { mutableStateOf<Record?>(null) }
     var confirm by remember { mutableStateOf(false) }
     val fmt = remember { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT) }
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.history), actions = {
-            if (history.isNotEmpty()) CtrlSquareButton(Icons.Outlined.DeleteSweep, stringResource(R.string.clear_history), onClick = { confirm = true })
+            if (history.isNotEmpty() || aside) CtrlSquareButton(Icons.Outlined.DeleteSweep, stringResource(R.string.clear_history), onClick = { confirm = true })
         })
+        KeptAside(c.progress.shut, c.progress.aside, c.progress::retry)
         if (history.isEmpty()) {
             MessageView(Icons.Outlined.History, stringResource(R.string.nothing_played), stringResource(if (s.history) R.string.nothing_played_body else R.string.history_off))
             return@Column
@@ -109,7 +112,7 @@ fun HistoryScreen() {
         }
     }
     if (confirm) {
-        ConfirmDialog(stringResource(R.string.clear_history_title), stringResource(R.string.clear_history_dialog), stringResource(R.string.clear), onDismiss = { confirm = false }) {
+        ConfirmDialog(stringResource(R.string.clear_history_title), stringResource(R.string.clear_history_dialog) + (if (aside) " " + stringResource(R.string.clear_history_aside) else ""), stringResource(R.string.clear), onDismiss = { confirm = false }) {
             c.progress.clearHistory()
             confirm = false
             Toast.makeText(context, R.string.history_cleared, Toast.LENGTH_SHORT).show()

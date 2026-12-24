@@ -430,4 +430,24 @@
     <string name="stream_login_plain_http">Cette adresse envoie un nom d\'utilisateur et un mot de passe en simple HTTP sur Internet, où ils peuvent être lus. Utilisez https://.</string>
     <string name="stream_bad_answer">Le serveur ne fournit pas cette adresse (réponse %1$d). Vérifiez-la ou réessayez plus tard.</string>
     <string name="stream_unreachable">Impossible de joindre le serveur. Vérifiez l\'adresse et votre connexion.</string>
+    <string name="lock_key_lost">Votre code n\'est pas faux : ce téléphone ne peut plus utiliser la clé sécurisée qui se trouve derrière. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé.</string>
+    <string name="lock_key_lost_fingerprint">Déverrouillez avec votre empreinte, puis choisissez à nouveau un code PIN. Il peut être le même.</string>
+    <string name="lock_key_lost_forgot">Une prochaine mise à jour du téléphone peut faire revenir la clé. Sans elle, il ne reste que \"Code PIN oublié ?\", qui indique d\'abord ce qu\'il efface.</string>
+    <string name="lock_key_lost_reset">Vous pouvez réinitialiser le verrou et garder vos données.</string>
+    <string name="lock_key_still_lost">La clé est toujours inutilisable.</string>
+    <string name="lock_lost_fingerprint_changed">Une empreinte a été ajoutée ou supprimée sur ce téléphone, l\'empreinte ne peut donc pas non plus ouvrir le verrouillage.</string>
+    <string name="lock_lost_fingerprint_failed">Votre empreinte n\'a pas pu ouvrir le verrouillage. Rien n\'a été modifié. Réessayez, ou redémarrez d\'abord le téléphone.</string>
+    <string name="lock_no_answer">Le stockage sécurisé du téléphone n\'a pas répondu, votre code PIN n\'a donc pas pu être vérifié. Cela ne compte pas comme une erreur. Réessayez dans un instant. Si cela se reproduit, redémarrez le téléphone.</string>
+    <string name="lock_renew_intro">L\'empreinte a ouvert le verrouillage et rien n\'est perdu. Choisissez un code PIN d\'au moins %1$d chiffres ; le même qu\'avant convient.</string>
+    <string name="lock_renew_intro_reset">Choisissez un code PIN d\'au moins %1$d chiffres ; le même qu\'avant convient.</string>
+    <string name="lock_renew_title">Choisissez à nouveau votre code PIN</string>
+    <string name="lock_reset_keep">Réinitialiser le verrou, garder vos données</string>
+    <string name="lock_reset_keep_body">Tout ce que ReelCtrl garde reste. Seul le déverrouillage par empreinte est désactivé (réactivez-le dans les réglages). Vous confirmez avec le verrouillage d\'écran du téléphone, puis choisissez un nouveau code PIN.</string>
+    <string name="lock_reset_keep_confirm">Réinitialiser</string>
+    <string name="lock_try_again">Réessayer</string>
+    <string name="lock_try_pin">Saisir quand même le code PIN</string>
+    <string name="earlier_unreadable">Ce qui était enregistré ici ne peut pas être ouvert pour le moment : le stockage sécurisé du téléphone ne donne pas la clé. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé, et cela rejoindra ce que vous ajoutez maintenant dès que ce sera possible. Touchez pour réessayer.</string>
+    <string name="earlier_aside">Ce qui était enregistré ici est chiffré et ne peut pas être ouvert. C\'est conservé, pas supprimé, et cela revient tout seul si la clé fonctionne à nouveau un jour. Sans la clé, aucune mise à jour de l\'application ne peut l\'ouvrir.</string>
+    <string name="clear_history_aside">Cela comprend l\'historique et les positions d\'avant qui ne peuvent pas être ouverts pour le moment.</string>
+    <string name="not_saved">Pas encore enregistré : le stockage sécurisé du téléphone ne donne pas la clé. ReelCtrl continue d\'essayer tant que l\'application est ouverte.</string>
 </resources>

@@ -81,6 +81,13 @@ object ProgressLogic {
     fun clearHistory(map: Map<String, Record>): Map<String, Record> =
         map.filterValues { it.played }.mapValues { it.value.copy(lastMs = 0, positionMs = 0) }
 
+    /** What was noted while an [older] file couldn't be opened, together with it: of each video or song, the last one played. */
+    fun join(now: List<Record>, older: List<Record>): List<Record> {
+        val all = older.associateBy { it.uri }.toMutableMap()
+        now.forEach { r -> if (r.lastMs >= (all[r.uri]?.lastMs ?: 0)) all[r.uri] = r }
+        return trim(all).values.sortedByDescending { it.lastMs }
+    }
+
     /** At most [Record.KEEP] records, the most recently played kept. */
     fun trim(map: Map<String, Record>): Map<String, Record> =
         if (map.size <= Record.KEEP) map else map.values.sortedByDescending { it.lastMs }.take(Record.KEEP).associateBy { it.uri }

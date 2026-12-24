@@ -309,7 +309,7 @@ private fun PrivacyAndSecurityGroup(settings: Settings, set: ((Settings) -> Sett
     if (confirmClear) {
         ConfirmDialog(
             title = stringResource(R.string.clear_history_title),
-            body = stringResource(R.string.clear_history_body),
+            body = stringResource(R.string.clear_history_body) + (if (c.progress.aside.collectAsStateWithLifecycle().value || c.streams.aside.collectAsStateWithLifecycle().value) " " + stringResource(R.string.clear_history_aside) else ""),
             confirm = stringResource(R.string.clear),
             onDismiss = { confirmClear = false },
             onConfirm = {

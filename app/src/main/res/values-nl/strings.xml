@@ -426,4 +426,24 @@
     <string name="stream_login_plain_http">Dit adres stuurt een gebruikersnaam en wachtwoord via gewoon HTTP over internet, waar ze meegelezen kunnen worden. Gebruik https://.</string>
     <string name="stream_bad_answer">De server geeft dit adres niet (antwoord %1$d). Controleer het, of probeer het later opnieuw.</string>
     <string name="stream_unreachable">Kan de server niet bereiken. Controleer het adres en je verbinding.</string>
+    <string name="lock_key_lost">Je pincode is niet fout: deze telefoon kan de beveiligde sleutel erachter niet meer gebruiken. Dat kan gebeuren na een update van de telefoon. Er is niets verwijderd.</string>
+    <string name="lock_key_lost_fingerprint">Ontgrendel met je vingerafdruk en kies daarna opnieuw een pincode. Het mag dezelfde zijn.</string>
+    <string name="lock_key_lost_forgot">Een latere update van de telefoon kan de sleutel terugbrengen. Zonder de sleutel kom je er alleen in met \"Pincode vergeten?\"; daar staat eerst wat er gewist wordt.</string>
+    <string name="lock_key_lost_reset">Je kunt het slot opnieuw instellen en je gegevens houden.</string>
+    <string name="lock_key_still_lost">De sleutel is nog altijd niet bruikbaar.</string>
+    <string name="lock_lost_fingerprint_changed">Er is een vingerafdruk toegevoegd of verwijderd op deze telefoon, dus de vingerafdruk kan de vergrendeling ook niet openen.</string>
+    <string name="lock_lost_fingerprint_failed">Je vingerafdruk kon de vergrendeling niet openen. Er is niets veranderd. Probeer het opnieuw, of herstart eerst de telefoon.</string>
+    <string name="lock_no_answer">De beveiligde opslag van de telefoon antwoordde niet, dus je pincode kon niet worden gecontroleerd. Dit telt niet als een foute poging. Probeer het zo meteen opnieuw. Blijft dit gebeuren, start de telefoon dan opnieuw op.</string>
+    <string name="lock_renew_intro">De vingerafdruk heeft de vergrendeling geopend en er is niets verloren. Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="lock_renew_intro_reset">Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="lock_renew_title">Kies je pincode opnieuw</string>
+    <string name="lock_reset_keep">Slot opnieuw instellen, gegevens houden</string>
+    <string name="lock_reset_keep_body">Alles wat ReelCtrl bewaart, blijft. Alleen ontgrendelen met je vingerafdruk gaat uit (zet het weer aan in Instellingen). Je bevestigt met de schermvergrendeling van je telefoon en kiest daarna een nieuwe pincode.</string>
+    <string name="lock_reset_keep_confirm">Opnieuw instellen</string>
+    <string name="lock_try_again">Opnieuw proberen</string>
+    <string name="lock_try_pin">Toch de pincode invoeren</string>
+    <string name="earlier_unreadable">Wat hier eerder bewaard is, kan nu niet geopend worden: de beveiligde opslag van de telefoon geeft de sleutel niet. Dat kan na een update van de telefoon gebeuren. Er is niets verwijderd en het komt bij wat je nu toevoegt zodra het weer opengaat. Tik om het opnieuw te proberen.</string>
+    <string name="earlier_aside">Wat hier eerder bewaard is, is versleuteld en kan niet geopend worden. Het blijft bewaard en komt vanzelf terug als de sleutel ooit weer werkt. Zonder de sleutel kan geen enkele app-update het openen.</string>
+    <string name="clear_history_aside">Dat geldt ook voor de eerdere geschiedenis en posities die nu niet geopend kunnen worden.</string>
+    <string name="not_saved">Nog niet bewaard: de beveiligde opslag van de telefoon geeft de sleutel niet. ReelCtrl blijft het proberen zolang de app open is.</string>
 </resources>

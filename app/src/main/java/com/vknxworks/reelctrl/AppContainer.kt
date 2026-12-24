@@ -37,9 +37,13 @@ class AppContainer(val context: Context) {
      */
     private val dataKeys = DataKeyStore(context.filesDir, KeystoreWrapper("reelctrl_data_at_rest"))
 
-    val progress = ProgressRepository(context.filesDir, dataKeys, appScope)
-    val playlists = PlaylistRepository(context.filesDir, dataKeys, appScope)
-    val streams = StreamsRepository(context.filesDir, dataKeys, appScope)
+    private fun notSaved() {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(context, R.string.not_saved, android.widget.Toast.LENGTH_LONG).show() }
+    }
+
+    val progress = ProgressRepository(context.filesDir, dataKeys, appScope, ::notSaved)
+    val playlists = PlaylistRepository(context.filesDir, dataKeys, appScope, ::notSaved)
+    val streams = StreamsRepository(context.filesDir, dataKeys, appScope, ::notSaved)
 
     /** Every video and song on the phone and in the folders you added. */
     val library = LibraryRepository(context, appScope, settings.settings)
@@ -66,6 +70,13 @@ class AppContainer(val context: Context) {
     fun disableLock() {
         vault.disable()
     }
+
+    /**
+     * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
+     * PIN?" everything stays: nothing is encrypted with that key. The old lock stays until [pin] is saved, so cut off
+     * before that, this can be done again.
+     */
+    suspend fun replaceLostLock(pin: String): Unit = withContext(Dispatchers.Default) { vault.setUp(pin) }
 
     /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so what the lock

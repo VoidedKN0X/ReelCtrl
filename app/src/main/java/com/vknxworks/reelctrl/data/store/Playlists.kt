@@ -23,6 +23,13 @@ data class Playlist(
 
 /** Playlist operations and M3U/PLS files, as ReelCtrl for Linux (data/playlists.rs); pure, tested on the JVM. */
 object PlaylistLogic {
+    /** Playlists made while [older] ones couldn't be opened, together with them. Two may have been given the same number. */
+    fun join(now: List<Playlist>, older: List<Playlist>): List<Playlist> {
+        var next = ((now + older).maxOfOrNull { it.id } ?: 0) + 1
+        val back = older.filter { o -> now.none { it.createdMs == o.createdMs && (o.createdMs != 0L || it.name == o.name) } }
+        return back.map { o -> if (now.any { it.id == o.id }) o.copy(id = next++) else o } + now
+    }
+
     fun create(lists: List<Playlist>, name: String, items: List<Entry>, now: Long): Pair<List<Playlist>, Long> {
         val id = (lists.maxOfOrNull { it.id } ?: 0) + 1
         return lists + Playlist(id, name.trim(), items, now) to id
