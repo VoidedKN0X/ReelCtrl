@@ -143,8 +143,12 @@ private fun LibraryGroup(s: Settings, set: ((Settings) -> Settings) -> Unit) {
             val name = remember(f) { c.library.folderName(Uri.parse(f)) }
             GroupRow(name, stringResource(R.string.folder_sub), icon = Icons.Outlined.Folder, trailing = {
                 TextButton(onClick = {
-                    runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(f), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-                    set { st -> st.copy(folders = st.folders - f) }
+                    // The access goes once the folder is off the saved list, or it would stay there without it.
+                    c.appScope.launch {
+                        if (c.settings.update { st -> st.copy(folders = st.folders - f) }) {
+                            runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(f), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                        }
+                    }
                 }) { Text(stringResource(R.string.remove), color = CtrlColors.Error) }
             })
         }

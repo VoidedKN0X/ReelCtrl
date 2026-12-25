@@ -53,11 +53,13 @@ fun BackupGroup() {
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
+        // Those would be the standard settings, not yours.
+        val real = !c.settings.safe.unreadable.value
         val text = SettingsBackups.export(c.settings.settings.value, PulseAccent.enabled, PulseAccent.reduceTransparency, BuildConfig.VERSION_NAME, OffsetDateTime.now().withNano(0).toString())
         val app = context.applicationContext
         // In the app's scope, so leaving Settings right after picking the file doesn't cut the file short.
         c.appScope.launch {
-            val ok = runCatching {
+            val ok = real && runCatching {
                 withContext(Dispatchers.IO) {
                     app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: error("no stream")
                 }
@@ -107,7 +109,7 @@ fun BackupGroup() {
                     val app = context.applicationContext
                     // In the app's scope, so leaving Settings straight away doesn't stop the import halfway.
                     c.appScope.launch {
-                        c.settings.update { SettingsBackups.apply(b, it) }
+                        if (!c.settings.update { SettingsBackups.apply(b, it) }) return@launch
                         withContext(Dispatchers.Main) {
                             b.wallpaperColour?.let { PulseAccent.set(it) }
                             b.reduceTransparency?.let { PulseAccent.changeReduceTransparency(it) }

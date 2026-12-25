@@ -100,8 +100,10 @@ data class Settings(
     companion object {
         val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; coerceInputValues = true; explicitNulls = false }
 
-        fun decode(text: String?): Settings =
-            text?.let { runCatching { json.decodeFromString(serializer(), it) }.getOrNull() }?.clean() ?: Settings()
+        /** What is saved. Throws when that is damaged: it is never the defaults then. */
+        fun read(text: String?): Settings = text?.let { json.decodeFromString(serializer(), it) }?.clean() ?: Settings()
+
+        fun decode(text: String?): Settings = runCatching { read(text) }.getOrNull() ?: Settings()
 
         fun encode(s: Settings): String = json.encodeToString(serializer(), s)
     }

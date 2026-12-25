@@ -61,6 +61,7 @@
     <string name="lock_pin_too_easy">Too easy to guess. Try a less obvious PIN.</string>
     <string name="lock_pin_mismatch">The PINs didn\'t match. Start again.</string>
     <string name="lock_save_failed">Couldn\'t save the PIN. Try again.</string>
+    <string name="lock_off_failed">The lock couldn\'t be turned off and is still on. Try again.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Next</string>
     <string name="lock_done">Done</string>
@@ -479,4 +480,14 @@
     <string name="earlier_aside">What was saved here earlier is encrypted and can\'t be opened. It is kept, not deleted, and comes back by itself if the key ever works again. Without the key, no app update can open it.</string>
     <string name="clear_history_aside">That includes the earlier history and positions that can\'t be opened now.</string>
     <string name="not_saved">Not saved yet: the phone\'s secure storage doesn\'t give the key. ReelCtrl keeps trying while it is open.</string>
+    <string name="settings_unreadable">Your settings can\'t be read</string>
+    <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved. Folders you added aren\'t shown for now, and nothing new is kept in the history or as a position.</string>
+    <string name="settings_unreadable_try_again">Try again</string>
+    <string name="settings_unreadable_start_over">Start over</string>
+    <string name="settings_unreadable_still">The settings still can\'t be read.</string>
+    <string name="settings_unreadable_sure">Start over with the standard settings?</string>
+    <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept. Folders you added have to be added again.</string>
+    <string name="settings_unreadable_back">Back</string>
+    <string name="settings_unreadable_failed">That didn\'t work.</string>
+    <string name="save_failed_storage">This couldn\'t be saved. Check whether the phone\'s storage is full.</string>
 </resources>

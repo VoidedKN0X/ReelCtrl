@@ -29,7 +29,7 @@ class AppContainer(val context: Context) {
      */
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, _ -> })
 
-    val settings = SettingsRepository(context, appScope)
+    val settings = SettingsRepository(context, appScope) { say(R.string.save_failed_storage) }
 
     /**
      * The key history, positions, playlists and recent streams are encrypted with at rest. Nothing is asked of
@@ -37,8 +37,10 @@ class AppContainer(val context: Context) {
      */
     private val dataKeys = DataKeyStore(context.filesDir, KeystoreWrapper("reelctrl_data_at_rest"))
 
-    private fun notSaved() {
-        android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(context, R.string.not_saved, android.widget.Toast.LENGTH_LONG).show() }
+    private fun notSaved() = say(R.string.not_saved)
+
+    private fun say(text: Int) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { android.widget.Toast.makeText(context, text, android.widget.Toast.LENGTH_LONG).show() }
     }
 
     val progress = ProgressRepository(context.filesDir, dataKeys, appScope, ::notSaved)

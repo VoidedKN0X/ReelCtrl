@@ -100,8 +100,10 @@ fun rememberAddFolder(): () -> Unit {
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
-        c.appScope.launch { c.settings.update { s -> s.copy(folders = (s.folders + uri.toString()).distinct()) } }
-        Toast.makeText(context, R.string.added_to_library, Toast.LENGTH_SHORT).show()
+        c.appScope.launch {
+            val added = c.settings.update { s -> s.copy(folders = (s.folders + uri.toString()).distinct()) }
+            if (added) withContext(Dispatchers.Main) { Toast.makeText(context.applicationContext, R.string.added_to_library, Toast.LENGTH_SHORT).show() }
+        }
     }
     return { AppLock.expectReturn(); pick.launch(null) }
 }

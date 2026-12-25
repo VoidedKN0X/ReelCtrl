@@ -27,6 +27,7 @@ import com.vknxworks.reelctrl.ui.nav.AudioRoute
 import com.vknxworks.reelctrl.ui.nav.NowPlayingRoute
 import com.vknxworks.reelctrl.ui.nav.PipState
 import com.vknxworks.reelctrl.ui.nav.PlayerRoute
+import com.vknxworks.reelctrl.ui.components.SettingsNotice
 import com.vknxworks.reelctrl.ui.nav.StreamRoute
 import com.vknxworks.reelctrl.ui.Open
 import android.app.PictureInPictureParams
@@ -175,7 +176,7 @@ class MainActivity : ComponentActivity() {
                 onDispose { }
             }
             // Read before the settings: once this is true, the settings read below are the saved ones.
-            val loaded by c.settings.loaded.collectAsStateWithLifecycle()
+            val loaded by c.settings.loaded.collectAsStateWithLifecycle(false)
             val settings by c.settings.settings.collectAsStateWithLifecycle()
             SideEffect { if (loaded) firstFrame.ready = true }
             // "Hide in screenshots": FLAG_SECURE (also blanks the Recents preview). Always on, whatever the
@@ -193,7 +194,10 @@ class MainActivity : ComponentActivity() {
             }
             ReelCtrlTheme(dark) {
                 // Nothing of the app is shown while the app lock is locked (picture-in-picture shows only the video).
-                AppLockGate(bypass = PipState.inPip) { AppRoot() }
+                AppLockGate(bypass = PipState.inPip) {
+                    AppRoot()
+                    if (!PipState.inPip) SettingsNotice(c.settings.safe)
+                }
             }
         }
     }

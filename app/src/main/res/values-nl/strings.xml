@@ -48,6 +48,7 @@
     <string name="lock_pin_too_easy">Te makkelijk te raden. Kies een minder voor de hand liggende pincode.</string>
     <string name="lock_pin_mismatch">De pincodes waren niet gelijk. Begin opnieuw.</string>
     <string name="lock_save_failed">De pincode kon niet bewaard worden. Probeer opnieuw.</string>
+    <string name="lock_off_failed">De vergrendeling kon niet worden uitgezet en staat nog aan. Probeer het opnieuw.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Volgende</string>
     <string name="lock_done">Klaar</string>
@@ -446,4 +447,14 @@
     <string name="earlier_aside">Wat hier eerder bewaard is, is versleuteld en kan niet geopend worden. Het blijft bewaard en komt vanzelf terug als de sleutel ooit weer werkt. Zonder de sleutel kan geen enkele app-update het openen.</string>
     <string name="clear_history_aside">Dat geldt ook voor de eerdere geschiedenis en posities die nu niet geopend kunnen worden.</string>
     <string name="not_saved">Nog niet bewaard: de beveiligde opslag van de telefoon geeft de sleutel niet. ReelCtrl blijft het proberen zolang de app open is.</string>
+    <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
+    <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard. Mappen die je hebt toegevoegd, worden nu niet getoond, en er wordt niets nieuws bewaard in de geschiedenis of als positie.</string>
+    <string name="settings_unreadable_try_again">Opnieuw proberen</string>
+    <string name="settings_unreadable_start_over">Opnieuw beginnen</string>
+    <string name="settings_unreadable_still">De instellingen kunnen nog steeds niet gelezen worden.</string>
+    <string name="settings_unreadable_sure">Opnieuw beginnen met de standaardinstellingen?</string>
+    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard. Mappen die je had toegevoegd, moet je opnieuw toevoegen.</string>
+    <string name="settings_unreadable_back">Terug</string>
+    <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
+    <string name="save_failed_storage">Dit kon niet worden bewaard. Kijk of de opslag van de telefoon vol is.</string>
 </resources>

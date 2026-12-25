@@ -52,6 +52,7 @@
     <string name="lock_pin_too_easy">Zu leicht zu erraten. Wähle eine weniger offensichtliche PIN.</string>
     <string name="lock_pin_mismatch">Die PINs stimmen nicht überein. Fang noch einmal an.</string>
     <string name="lock_save_failed">PIN konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="lock_off_failed">Die Sperre konnte nicht ausgeschaltet werden und ist noch an. Versuche es noch einmal.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Weiter</string>
     <string name="lock_done">Fertig</string>
@@ -450,4 +451,14 @@
     <string name="earlier_aside">Was hier früher gespeichert wurde, ist verschlüsselt und lässt sich nicht öffnen. Es bleibt erhalten und kommt von selbst zurück, wenn der Schlüssel je wieder funktioniert. Ohne den Schlüssel kann es kein App-Update öffnen.</string>
     <string name="clear_history_aside">Das gilt auch für den früheren Verlauf und die Positionen, die sich gerade nicht öffnen lassen.</string>
     <string name="not_saved">Noch nicht gespeichert: Der sichere Speicher des Telefons gibt den Schlüssel nicht heraus. ReelCtrl versucht es weiter, solange die App offen ist.</string>
+    <string name="settings_unreadable">Deine Einstellungen können nicht gelesen werden</string>
+    <string name="settings_unreadable_body">Die Datei mit deinen Einstellungen ist beschädigt oder leer. Es wurde nichts geändert. Solange sie nicht gelesen werden kann, gelten die Standardeinstellungen, wobei alles eingeschaltet ist, was etwas verbirgt oder schützt, und Änderungen an Einstellungen werden nicht gespeichert. Ordner, die du hinzugefügt hast, werden vorerst nicht gezeigt, und weder Verlauf noch Positionen werden neu gespeichert.</string>
+    <string name="settings_unreadable_try_again">Erneut versuchen</string>
+    <string name="settings_unreadable_start_over">Neu beginnen</string>
+    <string name="settings_unreadable_still">Die Einstellungen können immer noch nicht gelesen werden.</string>
+    <string name="settings_unreadable_sure">Mit den Standardeinstellungen neu beginnen?</string>
+    <string name="settings_unreadable_sure_body">Deine eigenen Einstellungen musst du neu vornehmen. Optionen wie „In Screenshots verbergen“ sind dann aus. Die beschädigte Datei wird aufbewahrt. Ordner, die du hinzugefügt hattest, musst du wieder hinzufügen.</string>
+    <string name="settings_unreadable_back">Zurück</string>
+    <string name="settings_unreadable_failed">Das hat nicht geklappt.</string>
+    <string name="save_failed_storage">Das konnte nicht gespeichert werden. Prüfe, ob der Speicher des Handys voll ist.</string>
 </resources>
