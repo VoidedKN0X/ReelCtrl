@@ -4,6 +4,17 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.7 (2026-12-25)
+
+### Fixed
+- **Damaged settings no longer count as none.** When the file with your settings couldn't be read, ReelCtrl started with the standard settings without a word, and the next change replaced your own, with the list of folders you added. Now it says so, changes nothing, and lets you try again or start over. Until then "Hide in screenshots" and "Hide in recent apps" count as on, and nothing new is kept in the history or as a position. A file that is only unreadable for a moment is tried again by itself.
+- When the phone's storage is full, a change to the settings is refused with a message. Before, nothing was said, and adding a folder or restoring settings looked as if it had worked.
+- Settings that can't be read are no longer exported as if the standard ones were yours.
+
+### Security
+- **The app lock only goes off once that is saved.** On a phone with full storage, turning it off could delete its keys although "off" wasn't saved, and at the next start no PIN opened the lock any more. Now the lock stays on, your PIN keeps working, and ReelCtrl says so.
+- **A damaged lock file no longer opens the app.** Android reads such a file as an empty one, so ReelCtrl took it for "no app lock". The lock is now saved in two places with a checksum. If one is damaged, the other counts and your PIN keeps working. If both are, the app stays locked.
+
 ## v0.1.6 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with a made-up playlist; ReelCtrl has no sign-in. A build like the released one, updated from 0.1.5 with the app lock on: the PIN was kept, also after a restart, and a wrong PIN was refused. A playlist was kept too, in an update without the lock. A test build with made-up failures of the secure keys and a made-up fingerprint: with the PIN's key failing, nothing on the phone changed, and the PIN worked again once the key did; the fingerprint opened the lock and a new PIN was chosen; with the fingerprint failing too, the reset kept the playlist. Not tried with ReelCtrl: secure storage that only doesn't answer for a moment, playlists, positions and history that can't be opened, a phone that really lost its key, a real fingerprint, the reset with a real screen lock, a save that fails because the phone can't replace a file, and the new pages in Dutch, German and French.
