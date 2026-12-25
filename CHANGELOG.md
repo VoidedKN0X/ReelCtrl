@@ -4,6 +4,19 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.6 (2026-12-25)
+
+Checked before this release was published, on a Samsung Galaxy S9 with a made-up playlist; ReelCtrl has no sign-in. A build like the released one, updated from 0.1.5 with the app lock on: the PIN was kept, also after a restart, and a wrong PIN was refused. A playlist was kept too, in an update without the lock. A test build with made-up failures of the secure keys and a made-up fingerprint: with the PIN's key failing, nothing on the phone changed, and the PIN worked again once the key did; the fingerprint opened the lock and a new PIN was chosen; with the fingerprint failing too, the reset kept the playlist. Not tried with ReelCtrl: secure storage that only doesn't answer for a moment, playlists, positions and history that can't be opened, a phone that really lost its key, a real fingerprint, the reset with a real screen lock, a save that fails because the phone can't replace a file, and the new pages in Dutch, German and French.
+
+### Fixed
+- **"Wrong PIN" for the right PIN after a phone update.** The PIN is checked with a key in the phone's secure hardware, and after a system update some phones can't use that key any more. ReelCtrl now asks the hardware itself. If the key is lost, the lock screen says so, your fingerprint opens it, and you choose a PIN again. Without a fingerprint, the phone's screen lock lets you reset the lock and keep everything else. If the secure storage only didn't answer, it says that instead of counting a wrong try.
+- **Playlists, positions, history and recent streams that can't be opened are kept.** They stay exactly as they were saved, and what you do meanwhile joins them when they open again.
+
+### Security
+- New keys for the PIN and what ReelCtrl keeps are no longer made in the separate security chip but in the phone's ordinary secure hardware, and a key that still works moves over by itself. This gives up some protection against someone who takes the phone apart, for keys that survive a phone update.
+- Without a key, playlists and history are not saved, and never saved unencrypted.
+- A key is only replaced after the new copy was read back and opened, and nothing is deleted before that.
+
 ## v0.1.5 (2026-12-23)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9 without a screen lock and a made-up video: updating from 0.1.4 with the app lock on keeps a playlist; after "Delete everything and reset" on the second question, with the app closed half a second later, nothing is left and ReelCtrl starts fresh. Only checked in the code: going to the top (the test phone had too few videos to scroll) and Cancel on the second question. Not tried: confirming a reset with the phone's own screen lock.
