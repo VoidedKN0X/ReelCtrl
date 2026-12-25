@@ -9,7 +9,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 ### Fixed
 - **Damaged settings no longer count as none.** When the file with your settings couldn't be read, ReelCtrl started with the standard settings without a word, and the next change replaced your own, with the list of folders you added. Now it says so, changes nothing, and lets you try again or start over. Until then "Hide in screenshots" and "Hide in recent apps" count as on, and nothing new is kept in the history or as a position. A file that is only unreadable for a moment is tried again by itself.
 - When the phone's storage is full, a change to the settings is refused with a message. Before, nothing was said, and adding a folder or restoring settings looked as if it had worked.
-- Settings that can't be read are no longer exported as if the standard ones were yours.
+- Settings that can't be read are no longer exported as if the standard ones were yours; ReelCtrl says that they can't be read. When Android closed ReelCtrl behind the page where you pick the file, the export waits for your saved settings.
 
 ### Security
 - **The app lock only goes off once that is saved.** On a phone with full storage, turning it off could delete its keys although "off" wasn't saved, and at the next start no PIN opened the lock any more. Now the lock stays on, your PIN keeps working, and ReelCtrl says so.

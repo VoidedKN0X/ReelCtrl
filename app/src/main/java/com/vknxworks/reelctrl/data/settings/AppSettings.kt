@@ -10,6 +10,7 @@ import com.vknxworks.reelctrl.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.combine
 import java.io.File
 import java.io.IOException
@@ -50,6 +51,9 @@ class SettingsRepository(context: Context, scope: CoroutineScope, private val on
 
     /** False while [settings] are only the careful ones, never yours. */
     val real: StateFlow<Boolean> = now.real
+
+    /** The saved settings for a settings file, read now and waited for; null when they can't be read. */
+    suspend fun ownOrNull(): Settings? = safe.dataOrCautious.first().takeIf { it !== safe.cautious }?.let { Settings.decode(it[key]) }
 
     /** True once the saved settings are in [settings], or it is known that they can't be read. */
     val loaded: Flow<Boolean> = combine(now.real, safe.unreadable) { real, not -> real || not }
