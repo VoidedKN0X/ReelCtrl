@@ -48,6 +48,9 @@ class SettingsRepository(context: Context, scope: CoroutineScope, private val on
     /** The settings; the careful ones until the saved ones have been read (see [loaded]). */
     val settings: StateFlow<Settings> = now.settings
 
+    /** False while [settings] are only the careful ones, never yours. */
+    val real: StateFlow<Boolean> = now.real
+
     /** True once the saved settings are in [settings], or it is known that they can't be read. */
     val loaded: Flow<Boolean> = combine(now.real, safe.unreadable) { real, not -> real || not }
 
