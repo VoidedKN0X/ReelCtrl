@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -79,6 +80,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun PlaylistsScreen() {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
@@ -99,7 +101,7 @@ fun PlaylistsScreen() {
             items.filter { it.uri.startsWith("content:") }.forEach { runCatching { Open.keep(context, Uri.parse(it.uri)) } }
             val title = name?.takeIf { it.isNotBlank() } ?: Open.nameAndSize(context, uri).first.substringBeforeLast('.')
             c.playlists.create(title, items)
-            Toast.makeText(context, context.getString(R.string.imported, title, context.resources.getQuantityString(R.plurals.n_items, items.size, items.size)), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, texts.getString(R.string.imported, title, texts.getQuantityString(R.plurals.n_items, items.size, items.size)), Toast.LENGTH_SHORT).show()
         }
     }
     val bottom = LocalBottomClearance.current
@@ -137,7 +139,7 @@ fun PlaylistsScreen() {
         NameDialog(stringResource(R.string.new_playlist), "", confirm = stringResource(R.string.make), onDismiss = { naming = false }) { name ->
             val id = c.playlists.create(name, emptyList())
             naming = false
-            Toast.makeText(context, context.getString(R.string.made_playlist, name), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, texts.getString(R.string.made_playlist, name), Toast.LENGTH_SHORT).show()
             nav.navigate(PlaylistRoute(id))
         }
     }
@@ -156,12 +158,15 @@ fun PlaylistScreen(id: Long) {
     var renaming by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf(false) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("audio/x-mpegurl")) { uri: Uri? ->
-        val pl = p ?: return@rememberLauncherForActivityResult
         if (uri == null) return@rememberLauncherForActivityResult
         val app = context.applicationContext
         c.appScope.launch {
             val ok = runCatching {
-                withContext(Dispatchers.IO) { app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(PlaylistLogic.toM3u(pl).toByteArray()) } ?: error("no stream") }
+                withContext(Dispatchers.IO) {
+                    // Read now: Android may have ended ReelCtrl behind its file page, and the list is still being opened then.
+                    val text = PlaylistLogic.toM3u(c.playlists.get(id) ?: error("the playlist can't be read")).toByteArray()
+                    app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text) } ?: error("no stream")
+                }
             }.isSuccess
             withContext(Dispatchers.Main) { Toast.makeText(app, if (ok) R.string.playlist_saved else R.string.save_failed, Toast.LENGTH_SHORT).show() }
         }

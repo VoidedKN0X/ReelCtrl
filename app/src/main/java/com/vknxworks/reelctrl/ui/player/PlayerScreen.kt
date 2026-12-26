@@ -84,6 +84,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -126,6 +127,8 @@ import kotlin.math.roundToInt
 @Composable
 fun PlayerScreen() {
     val context = LocalContext.current
+    val texts = LocalResources.current
+    val smallestWidth = androidx.compose.ui.platform.LocalConfiguration.current.smallestScreenWidthDp
     val c = context.container
     val p = c.playback
     val nav = LocalNavigator.current
@@ -184,7 +187,7 @@ fun PlayerScreen() {
     val landscape = st.videoWidth > 0 && st.videoWidth * st.pixelRatio >= st.videoHeight
     LaunchedEffect(landscape, st.videoWidth, st.audioOnly) {
         val a = activity ?: return@LaunchedEffect
-        if (st.videoWidth > 0 && !st.audioOnly && context.resources.configuration.smallestScreenWidthDp < 600) {
+        if (st.videoWidth > 0 && !st.audioOnly && smallestWidth < 600) {
             a.requestedOrientation = if (landscape) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
     }
@@ -197,7 +200,7 @@ fun PlayerScreen() {
     }
     // Nothing to show any more (the queue was cleared): back.
     LaunchedEffect(st.hasMedia) { if (!st.hasMedia) nav.back() }
-    BackHandler(enabled = locked) { flash(context.getString(R.string.controls_locked)) }
+    BackHandler(enabled = locked) { flash(texts.getString(R.string.controls_locked)) }
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (st.item?.video == true && !st.audioOnly) {
@@ -248,7 +251,7 @@ fun PlayerScreen() {
                             val cur = w.attributes.screenBrightness.takeIf { it >= 0 } ?: systemBrightness(context)
                             val v = (cur + delta).coerceIn(0.01f, 1f)
                             w.attributes = w.attributes.apply { screenBrightness = v }
-                            flash(context.getString(R.string.brightness_n, (v * 100).roundToInt()))
+                            flash(texts.getString(R.string.brightness_n, (v * 100).roundToInt()))
                         },
                         onVolume = { delta ->
                             val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).toFloat()
@@ -263,7 +266,7 @@ fun PlayerScreen() {
                                 audio.setStreamVolume(AudioManager.STREAM_MUSIC, max.toInt(), 0)
                                 p.setBoost(v)
                             }
-                            flash(context.getString(R.string.volume_n, (v * 100).roundToInt()))
+                            flash(texts.getString(R.string.volume_n, (v * 100).roundToInt()))
                         },
                         onSeekPreview = { ms -> flash((if (ms >= 0) "+" else "−") + Times.duration(abs(ms)) + "\n" + Times.duration((p.player.currentPosition + ms).coerceAtLeast(0))) },
                         onSeek = { ms -> p.seekBy(ms) },
@@ -293,7 +296,7 @@ fun PlayerScreen() {
                 AnimatedVisibility(controls, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.CenterStart).safeDrawingPadding().padding(16.dp)) {
                     RoundButton(Icons.Outlined.Lock, stringResource(R.string.unlock_controls)) {
                         locked = false
-                        flash(context.getString(R.string.controls_unlocked))
+                        flash(texts.getString(R.string.controls_unlocked))
                         controls = true
                     }
                 }
@@ -301,7 +304,7 @@ fun PlayerScreen() {
                 AnimatedVisibility((controls || !st.playing) && st.error == null, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
                     Controls(
                         onBack = { nav.back() },
-                        onLock = { locked = true; controls = false; flash(context.getString(R.string.controls_locked)) },
+                        onLock = { locked = true; controls = false; flash(texts.getString(R.string.controls_locked)) },
                         onTracks = { sheet = "tracks" },
                         onOptions = { sheet = "options" },
                         onAspect = {

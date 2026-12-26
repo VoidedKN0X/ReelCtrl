@@ -51,6 +51,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -225,6 +226,7 @@ fun OptionsSheet(
     onInfo: () -> Unit,
 ) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val p = c.playback
     val nav = LocalNavigator.current
@@ -245,7 +247,7 @@ fun OptionsSheet(
             when (m) {
                 0 -> p.setSleep(null, false)
                 -1 -> { p.setSleep(null, true); p.toast(R.string.sleep_at_end) }
-                else -> { p.setSleep(m, false); p.toast(context.getString(R.string.sleep_set, pluralQuantity(context, m))) }
+                else -> { p.setSleep(m, false); p.toast(texts.getString(R.string.sleep_set, pluralQuantity(context, m))) }
             }
             sleep = false
             onDismiss()

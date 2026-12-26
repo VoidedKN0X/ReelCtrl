@@ -95,7 +95,7 @@ object PlaylistLogic {
         } else {
             var pending: Pair<Long, String>? = null
             for (line in text.lines()) {
-                val l = line.trim().trimStart('﻿')
+                val l = line.trim().trimStart('\uFEFF')
                 if (l.isEmpty()) continue
                 when {
                     l.startsWith("#EXTINF:") -> {

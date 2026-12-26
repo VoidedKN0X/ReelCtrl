@@ -72,7 +72,7 @@
             </intent-filter>
             <!-- Streams: links to video and audio files, HLS and DASH (handed over with their type), and rtsp:// links.
                  Not BROWSABLE: web pages can't open ReelCtrl by themselves. -->
-            <intent-filter>
+            <intent-filter tools:ignore="AppLinkUrlError">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="http" />

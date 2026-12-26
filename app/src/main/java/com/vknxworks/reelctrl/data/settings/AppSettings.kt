@@ -9,6 +9,9 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.vknxworks.reelctrl.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.combine
@@ -58,6 +61,11 @@ class SettingsRepository(context: Context, scope: CoroutineScope, private val on
     /** True once the saved settings are in [settings], or it is known that they can't be read. */
     val loaded: Flow<Boolean> = combine(now.real, safe.unreadable) { real, not -> real || not }
 
+    private val _notSaved = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /** A change that couldn't be saved although the settings can be read: the app says so ([com.vknxworks.reelctrl.ui.components.NotSavedNotice]). */
+    val notSaved: SharedFlow<Unit> = _notSaved
+
     /** Saves a change. False: it couldn't be saved, everything stays as it was, and the user was told. */
     suspend fun update(transform: (Settings) -> Settings): Boolean = try {
         safe.edit { p -> p[key] = Settings.encode(transform(Settings.read(p[key])).clean()) }
@@ -66,6 +74,7 @@ class SettingsRepository(context: Context, scope: CoroutineScope, private val on
         // The notice shows again by itself.
         false
     } catch (e: IOException) {
+        if (!safe.unreadable.value) _notSaved.tryEmit(Unit)
         onNotSaved()
         false
     }

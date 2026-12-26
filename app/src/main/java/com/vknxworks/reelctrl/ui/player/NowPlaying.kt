@@ -64,6 +64,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -242,6 +243,7 @@ private fun PillAction(icon: androidx.compose.ui.graphics.vector.ImageVector, te
 @Composable
 fun QueueScreen() {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val p = c.playback
     val queue by p.queue.collectAsStateWithLifecycle()
@@ -289,7 +291,7 @@ fun QueueScreen() {
     if (saving) {
         NameDialog(stringResource(R.string.save_as_playlist), "", onDismiss = { saving = false }) { name ->
             c.playlists.create(name, queue.map(Open::entry))
-            Toast.makeText(context, context.getString(R.string.saved_as, name), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, texts.getString(R.string.saved_as, name), Toast.LENGTH_SHORT).show()
             saving = false
         }
     }

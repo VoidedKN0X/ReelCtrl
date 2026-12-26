@@ -72,6 +72,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -255,6 +256,7 @@ fun SheetTitle(title: String, subtitle: String? = null) {
 @Composable
 fun rememberTrash(): (List<Media>) -> Unit {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { r ->
         if (r.resultCode == Activity.RESULT_OK) {
             Toast.makeText(context, R.string.moved_to_wastebasket, Toast.LENGTH_SHORT).show()
@@ -268,7 +270,7 @@ fun rememberTrash(): (List<Media>) -> Unit {
                 val pi = MediaStore.createTrashRequest(context.contentResolver, uris, true)
                 AppLock.expectReturn()
                 launcher.launch(IntentSenderRequest.Builder(pi.intentSender).build())
-            }.onFailure { Toast.makeText(context, context.getString(R.string.couldnt_move, it.message ?: ""), Toast.LENGTH_LONG).show() }
+            }.onFailure { Toast.makeText(context, texts.getString(R.string.couldnt_move, it.message ?: ""), Toast.LENGTH_LONG).show() }
         }
     }
 }
@@ -341,13 +343,14 @@ fun MediaMenu(m: Media, list: List<Media>, index: Int, onDismiss: () -> Unit) {
 @Composable
 fun AddToPlaylistSheet(entries: List<Entry>, onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val lists by c.playlists.all.collectAsStateWithLifecycle()
     var naming by remember { mutableStateOf(false) }
     if (naming) {
         NameDialog(stringResource(R.string.new_playlist), "", confirm = stringResource(R.string.make), onDismiss = { naming = false; onDismiss() }) { name ->
             c.playlists.create(name, entries)
-            Toast.makeText(context, context.getString(R.string.made_playlist, name), Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, texts.getString(R.string.made_playlist, name), Toast.LENGTH_SHORT).show()
             naming = false
             onDismiss()
         }
@@ -358,9 +361,9 @@ fun AddToPlaylistSheet(entries: List<Entry>, onDismiss: () -> Unit) {
         LazyColumn(Modifier.navigationBarsPadding(), contentPadding = PaddingValues(bottom = 16.dp)) {
             item { SheetAction(Icons.AutoMirrored.Outlined.PlaylistAdd, stringResource(R.string.new_playlist_menu)) { naming = true } }
             items(lists, key = { it.id }) { p ->
-                SheetAction(Icons.AutoMirrored.Outlined.QueueMusic, p.name, context.resources.getQuantityString(R.plurals.n_items, p.items.size, p.items.size)) {
+                SheetAction(Icons.AutoMirrored.Outlined.QueueMusic, p.name, texts.getQuantityString(R.plurals.n_items, p.items.size, p.items.size)) {
                     c.playlists.add(p.id, entries)
-                    Toast.makeText(context, context.getString(R.string.added_to, p.name), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, texts.getString(R.string.added_to, p.name), Toast.LENGTH_SHORT).show()
                     onDismiss()
                 }
             }

@@ -4,6 +4,20 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.8 (2026-12-26)
+
+### Changed
+- **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
+
+### Fixed
+- A playlist saved as a file after Android ended ReelCtrl while you chose the place is saved whole. Before, the file stayed empty, without a word.
+- A setting that can't be saved, for example because the phone's storage is full, says so. Before, the switch only jumped back.
+- Turning the lock off is refused when the app locks at that same moment.
+- Back and Cancel no longer leave a PIN page while your PIN is being checked or saved. The page says "Saving…" meanwhile.
+- The PIN keys no longer move when a longer message comes or goes.
+- After a wrong PIN, some of the keys you had pressed lost their background.
+- With the phone on its side, the PIN keys were below the edge of the screen. They now stand beside the dots.
+
 ## v0.1.7 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with a made-up playlist; ReelCtrl has no sign-in. A build like the released one, updated from 0.1.6 with the app lock on: the PIN and the playlist were kept, and a wrong PIN was refused. On its own: the lock turned on, off and on again. In a test build: with a lock file damaged in one place the PIN still worked; damaged settings were reported behind the lock page, Try again brought them back once the file was good, and Start over asked first, put the damaged file aside and kept the playlist. "Forgot PIN?", with a made-up confirmation instead of the phone's screen lock, removed everything ReelCtrl keeps. When ReelCtrl was ended (with a command) behind the page where you pick the file for your settings, the file still got the saved settings; with damaged ones it stayed empty, and ReelCtrl showed that the settings can't be read. Not tried on a phone: full storage, a lock file damaged in both places, playlists, positions and history that can't be opened, folders you added, and the fingerprint.
