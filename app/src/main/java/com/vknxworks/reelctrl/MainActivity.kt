@@ -27,7 +27,6 @@ import com.vknxworks.reelctrl.ui.nav.AudioRoute
 import com.vknxworks.reelctrl.ui.nav.NowPlayingRoute
 import com.vknxworks.reelctrl.ui.nav.PipState
 import com.vknxworks.reelctrl.ui.nav.PlayerRoute
-import com.vknxworks.reelctrl.ui.components.NotSavedNotice
 import com.vknxworks.reelctrl.ui.components.SettingsNotice
 import com.vknxworks.reelctrl.ui.nav.StreamRoute
 import com.vknxworks.reelctrl.ui.Open
@@ -198,7 +197,6 @@ class MainActivity : ComponentActivity() {
                 AppLockGate(bypass = PipState.inPip) {
                     AppRoot()
                     if (!PipState.inPip) SettingsNotice(c.settings.safe)
-                    NotSavedNotice(c.settings.notSaved)
                 }
             }
         }

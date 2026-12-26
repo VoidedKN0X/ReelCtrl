@@ -457,7 +457,6 @@
     <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard. Mappen die je had toegevoegd, moet je opnieuw toevoegen.</string>
     <string name="settings_unreadable_back">Terug</string>
     <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
-    <string name="setting_not_saved">Niet opgeslagen: de opslag is misschien vol.</string>
     <string name="save_failed_storage">Dit kon niet worden bewaard. Kijk of de opslag van de telefoon vol is.</string>
     <!-- The same in Dutch. -->
     <string name="app_name">ReelCtrl</string>

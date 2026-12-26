@@ -164,7 +164,12 @@ fun PlaylistScreen(id: Long) {
             val ok = runCatching {
                 withContext(Dispatchers.IO) {
                     // Read now: Android may have ended ReelCtrl behind its file page, and the list is still being opened then.
-                    val text = PlaylistLogic.toM3u(c.playlists.get(id) ?: error("the playlist can't be read")).toByteArray()
+                    val text = PlaylistLogic.toM3u(
+                        c.playlists.get(id) ?: run {
+                            com.vknxworks.reelctrl.data.ChosenFile.deleteIfEmpty(app.contentResolver, uri)
+                            error("the playlist can't be read")
+                        },
+                    ).toByteArray()
                     app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text) } ?: error("no stream")
                 }
             }.isSuccess

@@ -11,12 +11,12 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ### Fixed
 - A playlist saved as a file after Android ended ReelCtrl while you chose the place is saved whole. Before, the file stayed empty, without a word.
-- A setting that can't be saved, for example because the phone's storage is full, says so. Before, the switch only jumped back.
 - Turning the lock off is refused when the app locks at that same moment.
 - Back and Cancel no longer leave a PIN page while your PIN is being checked or saved. The page says "Saving…" meanwhile.
 - The PIN keys no longer move when a longer message comes or goes.
 - After a wrong PIN, some of the keys you had pressed lost their background.
 - With the phone on its side, the PIN keys were below the edge of the screen. They now stand beside the dots.
+- When your settings or a playlist can't be read, saving them to a file leaves no empty file behind.
 
 ## v0.1.7 (2026-12-25)
 
