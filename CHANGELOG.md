@@ -17,6 +17,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 - After a wrong PIN, some of the keys you had pressed lost their background.
 - With the phone on its side, the PIN keys were below the edge of the screen. They now stand beside the dots.
 - When your settings or a playlist can't be read, saving them to a file leaves no empty file behind.
+- In Settings, the rows with a switch have the same icon tile as the other rows.
 
 ## v0.1.7 (2026-12-25)
 
