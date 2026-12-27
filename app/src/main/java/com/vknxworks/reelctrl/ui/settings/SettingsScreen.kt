@@ -170,7 +170,9 @@ private fun PlaybackGroup(s: Settings, set: ((Settings) -> Settings) -> Unit) {
         if (uri == null) return@rememberLauncherForActivityResult
         val app = context.applicationContext
         c.appScope.launch {
-            val ok = runCatching { withContext(Dispatchers.IO) { app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(c.diagnostics.text().toByteArray()) } ?: error("no stream") } }.isSuccess
+            val ok = runCatching { withContext(Dispatchers.IO) { val text = c.diagnostics.text().toByteArray(); com.vknxworks.reelctrl.data.ChosenFile.write(app.contentResolver, uri) { it.write(text) } } }.isSuccess
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.reelctrl.data.ChosenFile.deleteIfEmpty(app.contentResolver, uri) }
             withContext(Dispatchers.Main) { Toast.makeText(app, if (ok) R.string.saved else R.string.save_failed, Toast.LENGTH_SHORT).show() }
         }
     }

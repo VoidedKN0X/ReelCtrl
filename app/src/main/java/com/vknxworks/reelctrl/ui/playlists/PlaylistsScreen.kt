@@ -165,14 +165,13 @@ fun PlaylistScreen(id: Long) {
                 withContext(Dispatchers.IO) {
                     // Read now: Android may have ended ReelCtrl behind its file page, and the list is still being opened then.
                     val text = PlaylistLogic.toM3u(
-                        c.playlists.get(id) ?: run {
-                            com.vknxworks.reelctrl.data.ChosenFile.deleteIfEmpty(app.contentResolver, uri)
-                            error("the playlist can't be read")
-                        },
+                        c.playlists.get(id) ?: error("the playlist can't be read"),
                     ).toByteArray()
-                    app.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text) } ?: error("no stream")
+                    com.vknxworks.reelctrl.data.ChosenFile.write(app.contentResolver, uri) { it.write(text) }
                 }
             }.isSuccess
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.reelctrl.data.ChosenFile.deleteIfEmpty(app.contentResolver, uri) }
             withContext(Dispatchers.Main) { Toast.makeText(app, if (ok) R.string.playlist_saved else R.string.save_failed, Toast.LENGTH_SHORT).show() }
         }
     }
