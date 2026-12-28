@@ -1,4 +1,6 @@
 package com.vknxworks.reelctrl.ui.components
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.vknxworks.reelctrl.ui.theme.glass
 
 import com.vknxworks.reelctrl.ui.theme.PulseColors
@@ -409,7 +411,7 @@ fun ConfirmDialog(title: String, body: String, confirm: String, onDismiss: () ->
     CtrlAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
-        text = { Text(body, style = MaterialTheme.typography.bodyMedium) },
+        text = { Text(body, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.verticalScroll(rememberScrollState())) },
         confirmButton = { TextButton(onClick = onConfirm) { Text(confirm, color = CtrlColors.Error) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = CtrlColors.Text) } },
         guard = true,

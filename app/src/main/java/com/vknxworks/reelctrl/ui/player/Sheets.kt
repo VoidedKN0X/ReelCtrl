@@ -337,7 +337,7 @@ fun JumpDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.jump_to_time), style = MaterialTheme.typography.titleLarge) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.jump_hint), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.heightIn(min = 12.dp))
                 CtrlTextField(value = text, onValueChange = { text = it.take(12) }, singleLine = true, placeholder = { Text("0:00") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.fillMaxWidth())
