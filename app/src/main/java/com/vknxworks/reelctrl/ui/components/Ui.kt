@@ -213,6 +213,8 @@ fun GroupRow(
     titleColor: Color = CtrlColors.Text,
     showChevron: Boolean = false,
     value: String? = null,
+    // Room for a whole explanation at the largest text; an address gets fewer lines.
+    subtitleLines: Int = 10,
     onClick: (() -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
@@ -230,13 +232,13 @@ fun GroupRow(
             IconTile(icon, if (iconTint == CtrlColors.Muted) CtrlColors.Text else iconTint)
         }
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = titleColor, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = titleColor, maxLines = 4, overflow = TextOverflow.Ellipsis)
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = CtrlColors.Muted,
-                    maxLines = 3,
+                    maxLines = subtitleLines,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -272,7 +274,7 @@ fun GroupSwitch(title: String, subtitle: String? = null, checked: Boolean, icon:
             IconTile(icon, CtrlColors.Text)
         }
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = CtrlColors.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = CtrlColors.Text, maxLines = 4, overflow = TextOverflow.Ellipsis)
             if (!subtitle.isNullOrBlank()) {
                 // The whole explanation, however long the language or large the text: a switch's meaning is never cut short.
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted)

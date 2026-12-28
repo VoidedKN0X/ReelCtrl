@@ -154,7 +154,7 @@ fun BrowseScreen() {
             Group(stringResource(R.string.network)) {
                 GroupRow(stringResource(R.string.open_stream), stringResource(R.string.open_stream_sub), icon = Icons.Outlined.Language, showChevron = true, onClick = { nav.navigate(StreamRoute) })
                 streams.take(3).forEach { u ->
-                    GroupRow(titleFromUri(u), u, icon = Icons.Outlined.History, onClick = {
+                    GroupRow(titleFromUri(u), u, subtitleLines = 3, icon = Icons.Outlined.History, onClick = {
                         c.streams.add(u)
                         Open.play(context, listOf(Open.fromUri(context, u, "", null, null)), nowPlaying = true)
                     })
@@ -331,7 +331,7 @@ fun StreamScreen() {
                     Group(stringResource(R.string.recent_streams)) {
                         streams.forEach { u ->
                             // A password in the address isn't shown in the list.
-                            GroupRow(titleFromUri(u), u.replace(Regex("(?<=://)([^/@:]*):[^/@]*@"), "$1:•••@"), icon = Icons.Outlined.History, onClick = { go(u, typed = false) }, trailing = {
+                            GroupRow(titleFromUri(u), u.replace(Regex("(?<=://)([^/@:]*):[^/@]*@"), "$1:•••@"), subtitleLines = 3, icon = Icons.Outlined.History, onClick = { go(u, typed = false) }, trailing = {
                                 IconButton(onClick = { c.streams.remove(u) }) { Icon(Icons.Outlined.Close, stringResource(R.string.remove), tint = CtrlColors.Muted) }
                             })
                         }
