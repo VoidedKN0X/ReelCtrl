@@ -4,12 +4,15 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.1.8 (2026-12-27)
+## v0.1.8 (2026-12-29)
+
+Checked before this release was published, with test builds shrunk like the released one and without internet access; no crash was logged. **On a Samsung Galaxy S9:** updated from 0.1.7 with the app lock on, where the PIN and the settings were kept and a wrong PIN was refused; Back pressed twice while a new PIN was being saved; the lock turned off, and on again after a restart; the PIN page on its side in German at the largest text. A playlist was saved as a file after Android had really ended ReelCtrl while the file page was open, and the file was whole. The settings page in light and dark, at normal and at the largest text. **A password in an address, on an Android emulator:** 0.1.7 showed it on the first page of Browse, in the player, in "Information", in the notification and as a title in History and in a playlist; after the update none of these showed it, also for the titles 0.1.7 had saved, and the address still opened. **Also on the emulator:** turning on the fingerprint (a made-up finger) asked for the PIN first, and a finger that wasn't saved was refused; "Forgot PIN?" with a screen lock on the phone deleted nothing until the screen lock was given. Damaged settings, a damaged lock file and both copies of the lock file damaged were each noticed at the start, and saving to a file then left no empty file behind. "Forgot PIN?" (German and French) and the question about damaged settings (German) at the largest text with the phone on its side, scrolled to the end. **Not tried:** a real finger, "Forgot PIN?" on a phone with a screen lock, a phone with full storage, and a stream from a real camera or server.
 
 ### Changed
 - **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
 
 ### Fixed
+- **A password in a stream's address is no longer shown.** With an address such as rtsp://name:password@camera, the first page of Browse and the player's "Information" showed the password. If the address ended with a slash, it was also the title, in the player, in Android's notification, in History and in playlists. Now "•••" stands there, also for a token or key in the address. Titles that were saved that way show the server's name instead. The address itself is kept, so that the stream still plays, and a playlist you save as a file still has it.
 - A playlist saved as a file after Android ended ReelCtrl while you chose the place is saved whole. Before, the file stayed empty, without a word.
 - Turning the lock off is refused when the app locks at that same moment.
 - Back and Cancel no longer leave a PIN page while your PIN is being checked or saved. The page says "Saving…" meanwhile.
@@ -17,7 +20,10 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 - After a wrong PIN, some of the keys you had pressed lost their background.
 - With the phone on its side, the PIN keys were below the edge of the screen. They now stand beside the dots.
 - When your settings or a playlist can't be read, saving them to a file leaves no empty file behind.
-- In Settings, the rows with a switch have the same icon tile as the other rows.
+- In Settings, the icons beside the switches stand on the same tile as the other icons.
+- With very large text, the explanations in Settings are no longer cut off.
+- With very large text, or with the phone on its side, a question whose text or title doesn't fit can be scrolled. Its last words were cut off. On its side, a question is wider too, so more of it is in sight.
+- With very large text, a question's long button and "Cancel" could overlap, so that a tap could land on the wrong one. They now stand under each other, apart.
 
 ## v0.1.7 (2026-12-25)
 
