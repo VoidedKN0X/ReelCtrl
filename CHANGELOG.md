@@ -4,6 +4,14 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.9 (2026-12-29)
+
+### Changed
+- The app icon is cleaner: two dark specks on its edge are gone, and the end of the film strip no longer sticks into a hole of the reel.
+
+### Fixed
+- With large text, a question's title and words scroll together, so the end can be reached.
+
 ## v0.1.8 (2026-12-29)
 
 Checked before this release was published, with test builds shrunk like the released one, without internet access or, for playing streams, only with a made-up server on the same device; no crash was logged. **On a Samsung Galaxy S9:** updated from 0.1.7 with the app lock on, where the PIN and the settings were kept and a wrong PIN was refused; Back pressed twice while a new PIN was being saved; the lock turned off, and on again after a restart; the PIN page on its side in German at the largest text. A playlist was saved as a file after Android had really ended ReelCtrl while the file page was open, and the file was whole. The settings page in light and dark, at normal and at the largest text. **A password in an address, on an Android emulator:** 0.1.7 showed it on the first page of Browse, in the player, in "Information", in the notification and as a title in History and in a playlist; after the update none of these showed it, also for the titles 0.1.7 had saved, and the address still opened. **Playing, on the emulator:** a video on the phone, also with the phone turned and in the small window; an MP4 and an HLS list over http; both with a name and password in the address; pausing, jumping, and the sound going on with the app in the background. A wrong password was sent four times and then no more. When the server sent the player on to another address, or the parts of a list were at another address, the name and password didn't go there. The password wasn't in the notification, in the playback log or in Android's log. **Also on the emulator:** turning on the fingerprint (a made-up finger) asked for the PIN first, and a finger that wasn't saved was refused; "Forgot PIN?" with a screen lock on the phone deleted nothing until the screen lock was given. Damaged settings, a damaged lock file and both copies of the lock file damaged were each noticed at the start, and saving to a file then left no empty file behind. "Forgot PIN?" (German and French) and the question about damaged settings (German) at the largest text with the phone on its side, scrolled to the end. **Not tried:** a real finger, "Forgot PIN?" on a phone with a screen lock, a phone with full storage, a stream from a real camera or server, an rtsp stream that plays, and a server that wants "Digest".
