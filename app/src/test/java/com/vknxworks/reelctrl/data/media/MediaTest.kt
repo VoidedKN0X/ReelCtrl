@@ -114,6 +114,9 @@ class MediaTest {
         assertEquals("alice:", open("https://alice@cam.example.org/"))
         // Readable on the way: not sent.
         assertNull(open("http://alice:s3cret@cam.example.org/"))
+        assertNull(open("HTTP://alice:s3cret@cam.example.org/"))
+        assertNull(open("http://alice:s3cret@[2001:db8::1]:8080/a.mp4"))
+        assertEquals("alice:s3cret", open("HTTP://alice:s3cret@[fd00::1]:8080/a.mp4"))
         for (none in listOf("https://cam.example.org/a@b", "https://cam.example.org/?u=a:b@c", "rtsp://alice:s3cret@192.168.0.10/", "content://media/1", "")) assertNull(open(none))
     }
 }
