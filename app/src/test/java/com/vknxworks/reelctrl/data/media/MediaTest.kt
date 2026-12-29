@@ -28,6 +28,32 @@ class MediaTest {
         assertEquals("film", titleFromUri("content://com.android.externalstorage.documents/tree/primary%3AMovies/document/primary%3AMovies%2Ffilm.mkv"))
     }
 
+    @Test
+    fun aPasswordIsNeverPartOfATitle() {
+        for (u in listOf("rtsp://alice:s3cret@cam.example.org", "rtsp://alice:s3cret@cam.example.org/", "rtsp://alice:s3cret@cam.example.org:554/", "http://alice@example.org:s3cret@cam.example.org/", "http://alice:s3%40c%2Fret@cam.example.org/?token=s3cret")) {
+            assertEquals(u, "cam.example.org", titleFromUri(u))
+        }
+        assertEquals("cam.example.org", shownTitle("alice:s3cret@cam.example", "rtsp://alice:s3cret@cam.example.org/"))
+        assertEquals("cam.example.org", shownTitle("al ice:s3cret@cam", "rtsp://al%20ice:s3cret@cam.example.org/"))
+        assertEquals("cam.example.org", shownTitle("", "rtsp://alice:s3cret@cam.example.org/"))
+        assertEquals("Front door", shownTitle("Front door", "rtsp://alice:s3cret@cam.example.org/"))
+        assertEquals("News: today", shownTitle("News: today", "https://example.org/news.mp4"))
+    }
+
+    @Test
+    fun aShownAddressHasNoSecrets() {
+        assertEquals("rtsp://alice:•••@cam.example.org:554/h264", shownAddress("rtsp://alice:s3cret@cam.example.org:554/h264"))
+        assertEquals("https://alice:•••@example.org/a", shownAddress("https://alice:s3%40c%2Fret@example.org/a"))
+        assertEquals("https://alice@example.org:•••@example.org/a", shownAddress("https://alice@example.org:s3cret@example.org/a"))
+        assertEquals("https://example.org/a?token=•••&start=5", shownAddress("https://example.org/a?token=s3cret&start=5"))
+        assertEquals("https://example.org/a?id=1&api_key=•••", shownAddress("https://example.org/a?id=1&api_key=s3;cret=="))
+        assertEquals("https://example.org/a?username=alice&password=•••#x", shownAddress("https://example.org/a?username=alice&password=s3cret#x"))
+        assertEquals("https://example.org/a?X-Amz-Signature=•••&u=alice&p=•••", shownAddress("https://example.org/a?X-Amz-Signature=s3cret&u=alice&p=enc:s3cret"))
+        assertEquals("http://tv.example.org:8080/live/alice/•••/123.ts", shownAddress("http://tv.example.org:8080/live/alice/s3cret/123.ts"))
+        // Nothing secret: as it is.
+        for (u in listOf("https://example.org:8443/live/news/today/stream.m3u8?quality=high", "http://192.168.0.10:8000/x@y.mp3", "content://a.b/tree/primary%3AMovies")) assertEquals(u, shownAddress(u))
+    }
+
     private fun song(title: String, artist: String, album: String, track: Int) = Media(
         uri = "file:///$title", name = "$title.mp3", kind = Kind.AUDIO, size = 1, mtime = 0, folder = "m", folderKey = "m",
         meta = Meta(title = title, artist = artist, album = album, track = track),

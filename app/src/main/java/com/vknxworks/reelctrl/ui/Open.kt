@@ -10,6 +10,7 @@ import com.vknxworks.reelctrl.container
 import com.vknxworks.reelctrl.data.media.Kind
 import com.vknxworks.reelctrl.data.media.Media
 import com.vknxworks.reelctrl.data.media.Mime
+import com.vknxworks.reelctrl.data.media.shownTitle
 import com.vknxworks.reelctrl.data.media.titleFromUri
 import com.vknxworks.reelctrl.data.store.Entry
 import com.vknxworks.reelctrl.data.store.PlaylistLogic
@@ -40,7 +41,7 @@ object Open {
         context.container.library.byUri(uri)?.let { return item(it, if (it.isVideo) context.container.library.subtitlesFor(uri) else emptyList()) }
         val name = uri.substringBefore('?').substringAfterLast('/')
         val kind = Mime.ofName(name)?.second
-        return QueueItem(uri, title.ifEmpty { titleFromUri(uri) }, video ?: (kind != Kind.AUDIO), artist, durationMs = durationMs)
+        return QueueItem(uri, shownTitle(title, uri), video ?: (kind != Kind.AUDIO), artist, durationMs = durationMs)
     }
 
     /**

@@ -195,7 +195,7 @@ fun PlaylistScreen(id: Long) {
                         if (e.uri.startsWith("content:") || e.uri.startsWith("file:")) Thumb(e.uri, m?.isVideo ?: (Mime.ofName(e.uri)?.second == Kind.VIDEO), Modifier.size(48.dp), cover = m?.cover, edge = 160, shape = RoundedCornerShape(10.dp))
                         else Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { Icon(Icons.AutoMirrored.Outlined.QueueMusic, null, tint = CtrlColors.Muted) }
                     },
-                    title = e.title, subtitle = listOfNotNull(e.artist, Times.duration(e.durationMs).takeIf { e.durationMs > 0 }).joinToString(" · "),
+                    title = com.vknxworks.reelctrl.data.media.shownTitle(e.title, e.uri), subtitle = listOfNotNull(e.artist, Times.duration(e.durationMs).takeIf { e.durationMs > 0 }).joinToString(" · "),
                 )
             }
         }
@@ -221,7 +221,7 @@ fun PlaylistScreen(id: Long) {
             itemMenu = null
         } else {
             CtrlBottomSheet(onDismissRequest = { itemMenu = null }) {
-                SheetTitle(e.title, e.artist)
+                SheetTitle(com.vknxworks.reelctrl.data.media.shownTitle(e.title, e.uri), e.artist)
                 Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
                     SheetAction(Icons.Outlined.PlayArrow, stringResource(R.string.play)) {
                         itemMenu = null

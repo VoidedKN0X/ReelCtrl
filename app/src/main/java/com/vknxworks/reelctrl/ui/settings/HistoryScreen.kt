@@ -90,7 +90,7 @@ fun HistoryScreen() {
                             Progress(r)
                         }
                     },
-                    title = r.title.ifEmpty { r.uri },
+                    title = com.vknxworks.reelctrl.data.media.shownTitle(r.title, r.uri),
                     subtitle = listOfNotNull(r.artist, where, fmt.format(Date(r.lastMs))).joinToString(" · "),
                 )
             }
@@ -98,7 +98,7 @@ fun HistoryScreen() {
     }
     menuFor?.let { r ->
         CtrlBottomSheet(onDismissRequest = { menuFor = null }) {
-            SheetTitle(r.title)
+            SheetTitle(com.vknxworks.reelctrl.data.media.shownTitle(r.title, r.uri))
             Column(Modifier.navigationBarsPadding()) {
                 SheetAction(Icons.Outlined.PlayArrow, stringResource(R.string.play)) {
                     menuFor = null

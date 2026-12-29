@@ -380,7 +380,7 @@ fun PlayingInfoSheet(onDismiss: () -> Unit) {
         Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (q == null) return@Column
             InfoLine(stringResource(R.string.title), q.title)
-            if (q.uri.startsWith("http") || q.uri.startsWith("rtsp")) InfoLine(stringResource(R.string.address), q.uri)
+            if (q.uri.startsWith("http") || q.uri.startsWith("rtsp")) InfoLine(stringResource(R.string.address), com.vknxworks.reelctrl.data.media.shownAddress(q.uri))
             else InfoLine(stringResource(R.string.file), q.name ?: q.title)
             q.artist?.let { InfoLine(stringResource(R.string.artist), it) }
             q.album?.let { InfoLine(stringResource(R.string.album), it) }

@@ -68,6 +68,24 @@ object Mime {
     }
 }
 
+private val PASSWORD = Regex("(?<=://)([^/?#:]*):([^/?#]*)@")
+private val SECRET = Regex("([?&;#](?:[^=&;#]*(?:token|pass|pwd|key|auth|secret|sig|session|credential|ticket)[^=&;#]*|p|pw|t|s|sid|hash|code)=)[^&#]*", RegexOption.IGNORE_CASE)
+private val PATH_PASSWORD = Regex("(/(?:live|movie|series)/[^/?#]+/)[^/?#]+(?=/\\d+(?:\\.\\w+)?(?:[?#]|$))")
+
+/**
+ * [uri] as it may be shown: without the password in front of the host, the keys in the query (token=, api_key= and the
+ * like) and the password some television services put in the path (/live/name/password/123.ts).
+ */
+fun shownAddress(uri: String): String =
+    uri.replace(PASSWORD, "$1:•••@").replace(SECRET, "$1•••").replace(PATH_PASSWORD, "$1•••")
+
+/** A saved [title] for [uri]. Versions before 0.1.8 could save "name:password@host" as the title of a stream. */
+fun shownTitle(title: String, uri: String): String {
+    val name = PASSWORD.find(uri)?.groupValues?.get(1)
+    val leaks = title == uri || (name != null && listOf(name, runCatching { URLDecoder.decode(name, "UTF-8") }.getOrDefault(name)).any { title.startsWith("$it:") })
+    return if (title.isEmpty() || leaks) titleFromUri(uri) else title
+}
+
 /**
  * A readable name for an address: the file name without its extension, unescaped; for a stream without a
  * file name, its host (media/mod.rs title_from_uri).
@@ -81,10 +99,10 @@ fun titleFromUri(uri: String): String {
     val last = if (uri.startsWith("content:")) decoded.substringAfterLast('/').substringAfterLast(':') else decoded
     val dot = last.lastIndexOf('.')
     val stem = if (dot > 0 && last.length - dot - 1 <= 5) last.substring(0, dot) else last
-    if (stem.isEmpty()) return uri
-    if (!uri.startsWith("file:") && !uri.startsWith("content:") && noQuery.count { it == '/' } <= 2) {
-        // http://host only: the host.
-        return trimmed.substringAfter("://").substringBefore('/').substringAfter('@').substringBefore(':').ifEmpty { stem }
+    if (stem.isEmpty()) return shownAddress(uri)
+    if (!uri.startsWith("file:") && !uri.startsWith("content:") && trimmed.count { it == '/' } <= 2) {
+        // http://host only, also with a slash behind it: the host, never the name and password in front of it.
+        return trimmed.substringAfter("://").substringBefore('/').substringAfterLast('@').substringBefore(':').ifEmpty { shownAddress(uri) }
     }
     return stem
 }
