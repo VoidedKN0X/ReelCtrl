@@ -79,6 +79,20 @@ private val PATH_PASSWORD = Regex("(/(?:live|movie|series)/[^/?#]+/)[^/?#]+(?=/\
 fun shownAddress(uri: String): String =
     uri.replace(PASSWORD, "$1:•••@").replace(SECRET, "$1•••").replace(PATH_PASSWORD, "$1•••")
 
+private val SIGN_IN = Regex("^https?://([^/?#]+)@", RegexOption.IGNORE_CASE)
+
+/**
+ * The sign-in (HTTP Basic) for an address with a name and password in front of its host, or null. Never over plain
+ * HTTP to a public address, where others could read it.
+ */
+fun signInFor(uri: String): String? {
+    val both = SIGN_IN.find(uri)?.groupValues?.get(1) ?: return null
+    if (PrivateHosts.isPublicPlainHttp(uri)) return null
+    fun plain(s: String) = runCatching { URLDecoder.decode(s.replace("+", "%2B"), "UTF-8") }.getOrDefault(s)
+    val pair = plain(both.substringBefore(':')) + ":" + plain(both.substringAfter(':', ""))
+    return "Basic " + java.util.Base64.getEncoder().encodeToString(pair.toByteArray())
+}
+
 /** A saved [title] for [uri]. Versions before 0.1.8 could save "name:password@host" as the title of a stream. */
 fun shownTitle(title: String, uri: String): String {
     val name = PASSWORD.find(uri)?.groupValues?.get(1)

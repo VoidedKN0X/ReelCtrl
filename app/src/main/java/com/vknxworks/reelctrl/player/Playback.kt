@@ -30,9 +30,12 @@ import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import com.vknxworks.reelctrl.data.media.signInFor
 import com.vknxworks.reelctrl.R
 import com.vknxworks.reelctrl.data.media.ByteSource
 import com.vknxworks.reelctrl.data.media.Chapter
@@ -191,7 +194,11 @@ class Playback(
         }.setMediaCodecSelector(codecs).setEnableDecoderFallback(true)
         // A 30 s buffer for streams, as ReelCtrl for Linux.
         val load = DefaultLoadControl.Builder().setBufferDurationsMs(15_000, 30_000, 1_500, 3_000).build()
-        val sources = DefaultMediaSourceFactory(context).setSubtitleParserFactory(SubtitleShift { subOffsetUs })
+        // The player leaves out the name and password of an http address (name:password@host), so the server refused it.
+        val data = ResolvingDataSource.Factory(DefaultDataSource.Factory(context)) { spec ->
+            signInFor(spec.uri.toString())?.let { spec.withAdditionalHeaders(mapOf("Authorization" to it)) } ?: spec
+        }
+        val sources = DefaultMediaSourceFactory(data).setSubtitleParserFactory(SubtitleShift { subOffsetUs })
         val p = ExoPlayer.Builder(context, renderers)
             .setMediaSourceFactory(sources)
             .setLoadControl(load)

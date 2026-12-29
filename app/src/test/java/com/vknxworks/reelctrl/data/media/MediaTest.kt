@@ -103,4 +103,17 @@ class MediaTest {
         assertNull(Times.parse("9223372036854775807"))
         assertEquals("0.5", Times.seconds(-500))
     }
+
+    @Test fun theSignInOfAnAddress() {
+        fun open(uri: String) = signInFor(uri)?.let { assertTrue(it.startsWith("Basic ")); String(java.util.Base64.getDecoder().decode(it.removePrefix("Basic "))) }
+        assertEquals("alice:s3cret", open("http://alice:s3cret@192.168.0.10:8080/live/cam.m3u8"))
+        assertEquals("alice:s3cret", open("https://alice:s3cret@cam.example.org/"))
+        assertEquals("alice:p@ss:w+rd é", open("https://alice:p%40ss:w+rd%20%C3%A9@cam.example.org/a?b=c@d"))
+        assertEquals("alice:p@ss", open("https://alice:p@ss@cam.example.org/"))
+        assertEquals("alice:100%", open("https://alice:100%@cam.example.org/"))
+        assertEquals("alice:", open("https://alice@cam.example.org/"))
+        // Readable on the way: not sent.
+        assertNull(open("http://alice:s3cret@cam.example.org/"))
+        for (none in listOf("https://cam.example.org/a@b", "https://cam.example.org/?u=a:b@c", "rtsp://alice:s3cret@192.168.0.10/", "content://media/1", "")) assertNull(open(none))
+    }
 }
