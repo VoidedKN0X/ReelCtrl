@@ -56,6 +56,7 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks. It's the Android versi
 - **Settings backup:** save and restore ReelCtrl's settings as a file, in the same format as ReelCtrl for Linux (never the PIN, history, positions or playlists; privacy settings only get stricter)
 - **English, Dutch, French and German**, following your phone's language
 - **Ctrl look**: dark and light, following your phone's dark theme setting, ReelCtrl's fuchsia or your wallpaper's colour, Reduce transparency, the floating tab bar; landscape, tablet and foldable layouts
+- **Short vibrations** when you switch tabs, flip a switch or type your PIN; a firmer one after a wrong PIN. They are Android's own touch feedback, which has its setting in Android
 
 ## Requirements
 
@@ -186,8 +187,6 @@ Synthetic test media (ffmpeg tone and colour-bar clips with chapters, subtitles 
 ## Support the project
 
 ReelCtrl is free and open source. If it's useful to you, you can support development on [GitHub Sponsors](https://github.com/sponsors/VoidedKN0X). In the app, tap your profile picture: **About** at the bottom of the You page has **Support ReelCtrl** and **Report a bug**, which opens the [issue tracker](https://github.com/VoidedKN0X/ReelCtrl/issues). Please report bugs and ideas with the [bug report and feature request forms](https://github.com/VoidedKN0X/ReelCtrl/issues/new/choose). Starring the repo helps too.
-
-Found a security problem? Please don't open a public issue; see [SECURITY.md](SECURITY.md).
 
 ## The Ctrl series
 
