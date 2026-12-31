@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.History
@@ -99,7 +101,7 @@ fun HistoryScreen() {
     menuFor?.let { r ->
         CtrlBottomSheet(onDismissRequest = { menuFor = null }) {
             SheetTitle(com.vknxworks.reelctrl.data.media.shownTitle(r.title, r.uri))
-            Column(Modifier.navigationBarsPadding()) {
+            Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding()) {
                 SheetAction(Icons.Outlined.PlayArrow, stringResource(R.string.play)) {
                     menuFor = null
                     Open.play(context, listOf(Open.fromUri(context, r.uri, r.title, r.artist, r.video, r.durationMs)))

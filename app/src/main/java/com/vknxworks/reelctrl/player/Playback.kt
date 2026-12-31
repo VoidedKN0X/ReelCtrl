@@ -170,15 +170,6 @@ class Playback(
 
     val hasPlayer: Boolean get() = _player != null
 
-    init {
-        scope.launch {
-            settings.collect { s ->
-                applySound(s)
-                _player?.let { applySettings(it, s) }
-            }
-        }
-    }
-
     private fun build(): ExoPlayer {
         val codecs = MediaCodecSelector { mime, secure, tunneling ->
             val all = MediaCodecUtil.getDecoderInfos(mime, secure, tunneling)
@@ -784,6 +775,15 @@ class Playback(
 
         override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
             if (droppedFrames >= 10) diag.log(settings.value, "dropped $droppedFrames frames in ${elapsedMs}ms")
+        }
+    }
+
+    init {
+        scope.launch {
+            settings.collect { s ->
+                applySound(s)
+                _player?.let { applySettings(it, s) }
+            }
         }
     }
 

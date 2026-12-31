@@ -64,6 +64,7 @@ import com.vknxworks.reelctrl.ui.components.CtrlAlertDialog
 import com.vknxworks.reelctrl.ui.components.CtrlButton
 import com.vknxworks.reelctrl.ui.components.CtrlSquareButton
 import com.vknxworks.reelctrl.ui.components.SectionLabel
+import com.vknxworks.reelctrl.ui.components.textLines
 import com.vknxworks.reelctrl.ui.theme.CtrlColors
 import com.vknxworks.reelctrl.ui.theme.CtrlType
 import com.vknxworks.reelctrl.ui.lock.AppLock
@@ -135,7 +136,7 @@ fun YouScreen() {
                     Text(
                         deviceName.ifBlank { stringResource(R.string.you_this_phone) },
                         style = MaterialTheme.typography.headlineSmall,
-                        maxLines = 2,
+                        maxLines = textLines(2),
                         overflow = TextOverflow.Ellipsis,
                     )
                     val all by context.container.library.items.collectAsStateWithLifecycle()

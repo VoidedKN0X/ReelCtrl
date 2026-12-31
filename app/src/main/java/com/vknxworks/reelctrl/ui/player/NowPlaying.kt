@@ -90,6 +90,7 @@ import com.vknxworks.reelctrl.ui.components.MessageView
 import com.vknxworks.reelctrl.ui.components.NameDialog
 import com.vknxworks.reelctrl.ui.components.ScreenTopBar
 import com.vknxworks.reelctrl.ui.components.SectionLabel
+import com.vknxworks.reelctrl.ui.components.textLines
 import com.vknxworks.reelctrl.ui.library.MediaRowFrame
 import com.vknxworks.reelctrl.ui.library.SheetAction
 import com.vknxworks.reelctrl.ui.library.SheetTitle
@@ -166,9 +167,9 @@ fun NowPlayingScreen() {
         ) {
             Thumb(q.uri.takeIf { it.startsWith("content:") || it.startsWith("file:") }, q.video, Modifier.widthIn(max = 420.dp).fillMaxWidth().aspectRatio(1f), cover = q.cover, edge = 720, shape = RoundedCornerShape(28.dp))
             Spacer(Modifier.height(22.dp))
-            Text(q.title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(q.title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold), textAlign = TextAlign.Center, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
             val sub = listOfNotNull(q.artist, q.album).joinToString(" · ").ifEmpty { if (q.video && st.audioOnly) stringResource(R.string.video_as_audio) else "" }
-            if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (sub.isNotEmpty()) Text(sub, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, textAlign = TextAlign.Center, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(14.dp))
             if (st.live) {
                 Text(stringResource(R.string.live).uppercase(), style = CtrlType.Label, color = CtrlColors.AccentText)
@@ -235,7 +236,7 @@ private fun PillAction(icon: androidx.compose.ui.graphics.vector.ImageVector, te
     ) {
         Icon(icon, null, Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 120.dp))
+        Text(text, style = MaterialTheme.typography.labelLarge, maxLines = textLines(1), overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 120.dp))
     }
 }
 
@@ -278,7 +279,7 @@ fun QueueScreen() {
         } else {
             CtrlBottomSheet(onDismissRequest = { menuFor = null }) {
                 SheetTitle(q.title, q.artist)
-                Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                     SheetAction(Icons.Outlined.PlayArrow, stringResource(R.string.play)) { p.playAt(i); menuFor = null }
                     if (i != current) SheetAction(Icons.Outlined.SkipNext, stringResource(R.string.play_next)) { p.moveNext(i); menuFor = null }
                     if (i > 0) SheetAction(Icons.Outlined.ArrowUpward, stringResource(R.string.move_up)) { p.move(i, i - 1); menuFor = null }

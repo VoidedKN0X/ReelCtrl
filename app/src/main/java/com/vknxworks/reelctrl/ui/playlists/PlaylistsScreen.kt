@@ -222,7 +222,7 @@ fun PlaylistScreen(id: Long) {
         } else {
             CtrlBottomSheet(onDismissRequest = { itemMenu = null }) {
                 SheetTitle(com.vknxworks.reelctrl.data.media.shownTitle(e.title, e.uri), e.artist)
-                Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                     SheetAction(Icons.Outlined.PlayArrow, stringResource(R.string.play)) {
                         itemMenu = null
                         Open.play(context, pl.items.map { Open.fromUri(context, it.uri, it.title, it.artist, null, it.durationMs) }, i)

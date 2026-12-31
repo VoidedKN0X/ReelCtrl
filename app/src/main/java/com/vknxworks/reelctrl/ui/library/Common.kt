@@ -93,6 +93,7 @@ import com.vknxworks.reelctrl.ui.components.CtrlBottomSheet
 import com.vknxworks.reelctrl.ui.components.CtrlProgressBar
 import com.vknxworks.reelctrl.ui.components.CtrlTextField
 import com.vknxworks.reelctrl.ui.components.NameDialog
+import com.vknxworks.reelctrl.ui.components.textLines
 import com.vknxworks.reelctrl.ui.lock.AppLock
 import com.vknxworks.reelctrl.ui.nav.AlbumRoute
 import com.vknxworks.reelctrl.ui.nav.GroupRoute
@@ -163,7 +164,7 @@ fun VideoCard(m: Media, r: Record?, onClick: () -> Unit, onMore: () -> Unit, mod
             Progress(r)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(m.title(), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 2.dp, top = 6.dp))
+            Text(m.title(), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), maxLines = textLines(2), overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f).padding(start = 2.dp, top = 6.dp))
             IconButton(onClick = onMore, modifier = Modifier.size(36.dp)) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.more), Modifier.size(18.dp), tint = CtrlColors.Muted) }
         }
     }
@@ -204,8 +205,8 @@ fun MediaRowFrame(onClick: () -> Unit, onMore: (() -> Unit)?, thumb: @Composable
         thumb()
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = if (highlight) CtrlColors.AccentText else CtrlColors.Text, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium), color = if (highlight) CtrlColors.AccentText else CtrlColors.Text, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
+            if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
         }
         trailing?.invoke()
         if (onMore != null) IconButton(onClick = onMore) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.more), tint = CtrlColors.Muted) }
@@ -247,8 +248,8 @@ fun SheetAction(icon: ImageVector, text: String, subtitle: String? = null, color
 @Composable
 fun SheetTitle(title: String, subtitle: String? = null) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)) {
-        Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(title, style = MaterialTheme.typography.titleLarge, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
+        if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -411,7 +412,7 @@ fun InfoLine(label: String, value: String) {
 fun ArtTile(uri: String?, cover: String?, title: String, subtitle: String?, onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp? = null) {
     Column(modifier.clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(4.dp)) {
         Thumb(uri, false, (if (size != null) Modifier.size(size) else Modifier.fillMaxWidth()).aspectRatio(1f), cover = cover, edge = 320, shape = RoundedCornerShape(16.dp))
-        Text(title, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp, start = 2.dp))
-        if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 2.dp))
+        Text(title, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), maxLines = textLines(1), overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 6.dp, start = 2.dp))
+        if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = 2.dp))
     }
 }

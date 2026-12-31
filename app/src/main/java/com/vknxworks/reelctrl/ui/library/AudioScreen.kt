@@ -71,6 +71,7 @@ import com.vknxworks.reelctrl.ui.components.MessageView
 import com.vknxworks.reelctrl.ui.components.ScreenTopBar
 import com.vknxworks.reelctrl.ui.components.SectionLabel
 import com.vknxworks.reelctrl.ui.components.TabTitle
+import com.vknxworks.reelctrl.ui.components.textLines
 import com.vknxworks.reelctrl.ui.lock.AppLock
 import com.vknxworks.reelctrl.ui.nav.AlbumRoute
 import com.vknxworks.reelctrl.ui.nav.AudioRoute
@@ -241,8 +242,8 @@ private fun AlbumHeader(a: Album) {
         Thumb(a.songs.first().uri, false, Modifier.size(128.dp), cover = a.songs.first().cover, edge = 400, shape = RoundedCornerShape(20.dp))
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
-            Text(a.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), maxLines = 3, overflow = TextOverflow.Ellipsis)
-            Text(a.artist, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(a.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold), maxLines = textLines(3), overflow = TextOverflow.Ellipsis)
+            Text(a.artist, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Muted, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
             val meta = listOfNotNull(a.year?.toString(), pluralStringResource(R.plurals.n_songs, a.songs.size, a.songs.size)).joinToString(" · ")
             Text(meta, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted)
         }
