@@ -319,7 +319,7 @@ fun StreamScreen() {
                         placeholder = { Text("https://…") },
                         leadingIcon = { Icon(Icons.Outlined.Link, null) },
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
+                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
                         keyboardActions = KeyboardActions(onGo = { go() }),
                     )
                     Text(error ?: stringResource(R.string.stream_hint), style = androidx.compose.material3.MaterialTheme.typography.bodySmall, color = if (error != null) CtrlColors.Error else CtrlColors.Muted, modifier = Modifier.padding(start = 4.dp, top = 6.dp))

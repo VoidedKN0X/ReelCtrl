@@ -4,6 +4,17 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.1.10 (2026-12-31)
+
+CHECKED_LINE
+
+### Fixed
+- **With the phone on its side, you can see what you type** when you search, open a stream, name a playlist or jump to a time. The title makes way while the keyboard is open, and the buttons of a question come right after its field, one swipe away.
+- The menus of a song in the queue, of a playlist and of the history can be scrolled with the phone on its side. Their last entries couldn't be reached.
+- With large text, titles, names and explanations get more lines instead of ending after one or two.
+- **The name of a playlist can be 100 characters long.** Before, a name stopped at 40, and a longer one lost its end as soon as you changed a letter.
+- "Jump to time" also takes a comma, for keyboards that have no colon: 1,30 is 1:30.
+
 ## v0.1.9 (2026-12-30)
 
 Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and without internet access; no crash was logged. **Update:** from 0.1.8 with the app lock on; the PIN still worked, a wrong one was refused, and a playlist and a changed setting were kept. **Playing:** a video on the phone started, went on and stopped at Pause, with the sound turned down. **Questions:** "New playlist" at the normal text size (it looks as in 0.1.8), with larger and the largest text, and at the largest with the phone on its side; a name typed at the largest text with the keyboard open made the playlist. **"Forgot PIN?"** in English and German at the largest text, upright and on its side, read to its last word; it wasn't carried out this time. **The icon** in the app list and on the home screen, light, dark and in the wallpaper's colours. **Not tried again,** because this update doesn't change it: streams, saving and opening playlist files, and the fingerprint. **Not tried:** a real finger, and a stream from a real camera or server.

@@ -95,6 +95,8 @@ class MediaTest {
         assertEquals("4:07", Times.duration(247_000))
         assertEquals(3_930_000L, Times.parse("1:05:30"))
         assertEquals(720_000L, Times.parse("12:00"))
+        assertEquals(90_000L, Times.parse("1,30"))
+        assertEquals(90_000L, Times.parse("1.30"))
         assertEquals(90_000L, Times.parse(" 90 "))
         assertNull(Times.parse("1:2:3:4"))
         assertNull(Times.parse("abc"))

@@ -436,9 +436,9 @@ fun ConfirmDialog(title: String, body: String, confirm: String, onDismiss: () ->
     )
 }
 
-/** Asks for a short name, e.g. when renaming something. */
+/** Asks for a short name, e.g. when renaming something: at most [max] signs, but a longer name that was there already isn't cut. */
 @Composable
-fun NameDialog(title: String, initial: String, confirm: String = stringResource(R.string.save), onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+fun NameDialog(title: String, initial: String, confirm: String = stringResource(R.string.save), max: Int = 100, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var text by remember { mutableStateOf(initial) }
     CtrlAlertDialog(
         onDismissRequest = onDismiss,
@@ -446,7 +446,7 @@ fun NameDialog(title: String, initial: String, confirm: String = stringResource(
         text = {
             CtrlTextField(
                 value = text,
-                onValueChange = { text = it.take(40) },
+                onValueChange = { text = it.take(maxOf(max, initial.length)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                 modifier = Modifier.fillMaxWidth(),

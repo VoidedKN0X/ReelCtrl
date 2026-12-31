@@ -10,7 +10,7 @@ object Times {
 
     /** "1:05:30", "12:00" or "90" to milliseconds; null if it isn't a time. */
     fun parse(text: String): Long? {
-        val parts = text.trim().split(':', '.')
+        val parts = text.trim().split(':', '.', ',')
         if (parts.isEmpty() || parts.size > 3) return null
         return runCatching {
             var total = 0L
