@@ -4,13 +4,14 @@ What changed in each ReelCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.1.10 (2026-12-31)
+## v0.1.10 (2027-01-01)
 
 CHECKED_LINE
 
 ### Fixed
 - **With the phone on its side, you can see what you type** when you search, open a stream, name a playlist or jump to a time. The title makes way while the keyboard is open, and the buttons of a question come right after its field, one swipe away.
 - The menus of a song in the queue, of a playlist and of the history can be scrolled with the phone on its side. Their last entries couldn't be reached.
+- With large text or the phone on its side, a panel at the bottom that is almost as tall as the screen could stop reacting to taps and Back. Panels keep a fixed distance from the top now.
 - With large text, titles, names and explanations get more lines instead of ending after one or two.
 - **The name of a playlist can be 100 characters long.** Before, a name stopped at 40, and a longer one lost its end as soon as you changed a letter.
 - "Jump to time" also takes a comma, for keyboards that have no colon: 1,30 is 1:30.
