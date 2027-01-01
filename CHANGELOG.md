@@ -6,14 +6,14 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.1.10 (2027-01-01)
 
-CHECKED_LINE
+Checked before this release was published, with made-up videos, songs and playlists, with builds shrunk like the released one that can't use the internet, and without a crash of ReelCtrl. **On a Samsung Galaxy S9:** updated from 0.1.9 with the app lock on, where the PIN was kept; the lock turned off and on again, each with a restart; a playlist given a name longer than 40 characters, which 0.1.9 cut and this version keeps; renaming a playlist and typing a stream's address with the phone on its side; a playlist's panel with the largest text on its side, opened, tapped and closed with Back. **On an Android emulator:** every field with the keyboard open, in English upright and on its side, and in German with the largest text on its side; 26 settings changed and still there after a restart; the settings and a playlist saved to files and read into an emptied ReelCtrl; the menus of a film, of a song in the queue, of a playlist and of the history with the phone on its side, in English and in German with the largest text, to their last entry, in 0.1.9 and in this version; the time slider pulled from its start, which went back in 0.1.9 and moves the song now; "Play", "Shuffle", "Queue" and "Equalizer" in English, German and French; 27 pages, panels and questions gone through with a measuring build, in German upright and on its side and in French upright with the largest text, and in German on its side with the normal one, and an album, an artist, a folder and a song's "Information" and "Add to playlist" opened with the largest text in German. **Not tried:** a real finger, TalkBack, and a stream from a real camera or server.
 
 ### Fixed
-- **With the phone on its side, you can see what you type** when you search, open a stream, name a playlist or jump to a time. The title makes way while the keyboard is open, and the buttons of a question come right after its field, one swipe away.
+- **With the phone on its side, you can see what you type when you search.** The field was behind the keyboard. The title makes way while the keyboard is open. In a question, the buttons come right after the field, one swipe away.
 - With the largest text and the phone on its side, the menu of a song in the queue was cut off at its last entry, "Remove from the queue". It can be scrolled now, as can the menus of a playlist and of the history.
 - Panels at the bottom keep a fixed distance from the top now. In another Ctrl app, one that was almost as tall as the screen stopped reacting to taps and Back; in ReelCtrl that wasn't seen.
 - With large text, titles, names and explanations get more lines instead of ending after one or two.
-- With the largest text, "Play" and "Shuffle", and "Queue" and "Equalizer", stand below each other when a word doesn't fit beside the other. In French, "Aléatoire" was cut off.
+- With the largest text, "Play" and "Shuffle", and "Queue" and "Equalizer", stand below each other when a word doesn't fit. In German and French some of them were cut off.
 - **The name of a playlist can be 100 characters long.** Before, a name stopped at 40, and a longer one lost its end as soon as you changed a letter.
 - On the page of the song that plays, pulling the time slider from its very start moves it. With Android's gestures it went back instead.
 - "Jump to time" also takes a comma, for keyboards that have no colon: 1,30 is 1:30.
