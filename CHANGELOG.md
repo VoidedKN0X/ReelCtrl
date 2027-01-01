@@ -14,6 +14,7 @@ CHECKED_LINE
 - With large text or the phone on its side, a panel at the bottom that is almost as tall as the screen could stop reacting to taps and Back. Panels keep a fixed distance from the top now.
 - With large text, titles, names and explanations get more lines instead of ending after one or two.
 - **The name of a playlist can be 100 characters long.** Before, a name stopped at 40, and a longer one lost its end as soon as you changed a letter.
+- On the page of the song that plays, pulling the time slider from its very start moves it. With Android's gestures it went back instead.
 - "Jump to time" also takes a comma, for keyboards that have no colon: 1,30 is 1:30.
 
 ## v0.1.9 (2026-12-30)

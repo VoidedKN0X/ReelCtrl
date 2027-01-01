@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
@@ -179,6 +180,8 @@ fun NowPlayingScreen() {
                     value = dragging ?: (pos.toFloat() / dur).coerceIn(0f, 1f),
                     onValueChange = { dragging = it },
                     onValueChangeFinished = { dragging?.let { p.seekTo((it * dur).toLong()) }; dragging = null },
+                    // Its start is so close to the edge that pulling it went back instead.
+                    modifier = Modifier.systemGestureExclusion(),
                     colors = SliderDefaults.colors(thumbColor = PulseColors.Strong, activeTrackColor = PulseColors.Strong, inactiveTrackColor = CtrlColors.ProgressTrack),
                 )
                 Row(Modifier.fillMaxWidth()) {
