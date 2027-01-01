@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -101,12 +100,12 @@ fun Segments(options: List<Pair<String, String>>, selected: String, onSelect: (S
     }
 }
 
-/** Play and Shuffle, side by side. */
+/** Play and Shuffle, side by side; one below the other where a word wouldn't fit in half the width. */
 @Composable
 fun PlayShuffle(onPlay: () -> Unit, onShuffle: () -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    androidx.compose.foundation.layout.FlowRow(modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         CtrlButton(stringResource(R.string.play), onClick = onPlay, icon = Icons.Outlined.PlayArrow, modifier = Modifier.weight(1f))
-        CtrlSecondaryButton(onClick = onShuffle, modifier = Modifier.weight(1f).height(56.dp)) {
+        CtrlSecondaryButton(onClick = onShuffle, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
             androidx.compose.material3.Icon(Icons.Outlined.Shuffle, null, Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
             Text(stringResource(R.string.shuffle), style = MaterialTheme.typography.titleMedium)

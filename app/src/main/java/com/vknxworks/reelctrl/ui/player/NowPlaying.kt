@@ -207,7 +207,7 @@ fun NowPlayingScreen() {
                 }
             }
             Spacer(Modifier.height(14.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PillAction(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.queue)) { nav.navigate(QueueRoute) }
                 PillAction(Icons.Outlined.Equalizer, if (s.eqOn) presetName(s.eqPreset) else stringResource(R.string.equalizer)) { nav.navigate(EqualizerRoute) }
                 if (q.video) PillAction(Icons.Outlined.Movie, stringResource(R.string.show_video)) { p.setAudioOnly(false); nav.navigate(PlayerRoute) }
@@ -239,7 +239,7 @@ private fun PillAction(icon: androidx.compose.ui.graphics.vector.ImageVector, te
     ) {
         Icon(icon, null, Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text, style = MaterialTheme.typography.labelLarge, maxLines = textLines(1), overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 120.dp))
+        Text(text, style = MaterialTheme.typography.labelLarge, maxLines = textLines(1), overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 120.dp * androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)))
     }
 }
 

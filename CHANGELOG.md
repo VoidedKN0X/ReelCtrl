@@ -10,9 +10,10 @@ CHECKED_LINE
 
 ### Fixed
 - **With the phone on its side, you can see what you type** when you search, open a stream, name a playlist or jump to a time. The title makes way while the keyboard is open, and the buttons of a question come right after its field, one swipe away.
-- The menus of a song in the queue, of a playlist and of the history can be scrolled with the phone on its side. Their last entries couldn't be reached.
+- With the largest text and the phone on its side, the menu of a song in the queue was cut off at its last entry, "Remove from the queue". It can be scrolled now, as can the menus of a playlist and of the history.
 - Panels at the bottom keep a fixed distance from the top now. In another Ctrl app, one that was almost as tall as the screen stopped reacting to taps and Back; in ReelCtrl that wasn't seen.
 - With large text, titles, names and explanations get more lines instead of ending after one or two.
+- With the largest text, "Play" and "Shuffle", and "Queue" and "Equalizer", stand below each other when a word doesn't fit beside the other. In French, "Aléatoire" was cut off.
 - **The name of a playlist can be 100 characters long.** Before, a name stopped at 40, and a longer one lost its end as soon as you changed a letter.
 - On the page of the song that plays, pulling the time slider from its very start moves it. With Android's gestures it went back instead.
 - "Jump to time" also takes a comma, for keyboards that have no colon: 1,30 is 1:30.
