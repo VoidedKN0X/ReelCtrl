@@ -1,5 +1,8 @@
 package com.vknxworks.reelctrl.ui.library
 
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.BoxWithConstraints
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -103,13 +106,24 @@ fun Segments(options: List<Pair<String, String>>, selected: String, onSelect: (S
 /** Play and Shuffle, side by side; one below the other where a word wouldn't fit in half the width. */
 @Composable
 fun PlayShuffle(onPlay: () -> Unit, onShuffle: () -> Unit, modifier: Modifier = Modifier) {
-    androidx.compose.foundation.layout.FlowRow(modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        CtrlButton(stringResource(R.string.play), onClick = onPlay, icon = Icons.Outlined.PlayArrow, modifier = Modifier.weight(1f))
-        CtrlSecondaryButton(onClick = onShuffle, modifier = Modifier.weight(1f).heightIn(min = 56.dp)) {
-            androidx.compose.material3.Icon(Icons.Outlined.Shuffle, null, Modifier.size(20.dp))
-            Spacer(Modifier.width(10.dp))
-            Text(stringResource(R.string.shuffle), style = MaterialTheme.typography.titleMedium)
+    val play = stringResource(R.string.play)
+    val shuffle = stringResource(R.string.shuffle)
+    val style = MaterialTheme.typography.titleMedium
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+        val word = with(LocalDensity.current) { maxOf(measurer.measure(play, style).size.width, measurer.measure(shuffle, style).size.width).toDp() }
+        // Beside the word: the icon, the space after it, and the button's own room at both sides.
+        val beside = word + 20.dp + 10.dp + 48.dp <= (maxWidth - 12.dp) / 2
+        val first: @Composable (Modifier) -> Unit = { CtrlButton(play, onClick = onPlay, icon = Icons.Outlined.PlayArrow, modifier = it) }
+        val second: @Composable (Modifier) -> Unit = {
+            CtrlSecondaryButton(onClick = onShuffle, modifier = it.heightIn(min = 56.dp)) {
+                androidx.compose.material3.Icon(Icons.Outlined.Shuffle, null, Modifier.size(20.dp))
+                Spacer(Modifier.width(10.dp))
+                Text(shuffle, style = style)
+            }
         }
+        if (beside) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { first(Modifier.weight(1f)); second(Modifier.weight(1f)) }
+        else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { first(Modifier.fillMaxWidth()); second(Modifier.fillMaxWidth()) }
     }
 }
 
